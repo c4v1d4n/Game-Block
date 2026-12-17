@@ -5,6 +5,8 @@ on:
       - 'docs/**'
       - 'tools/**'
       - '.github/workflows/puzzles.yml'
+      - '.github/workflows/sounds.yml'
+      - 'sahmat/src/main/assets/sounds/**'
   workflow_dispatch:
 jobs:
   build:

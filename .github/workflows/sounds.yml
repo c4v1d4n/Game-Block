@@ -1,0 +1,29 @@
+name: Səslər (ElevenLabs)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'design = 3 bayquş səsi nümunəsi; build = seçilmiş səslə bütün faylları hazırla'
+        required: true
+        default: design
+      pick:
+        description: 'build üçün: neçənci nümunə (1-3)'
+        required: false
+        default: '1'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python tools/eleven.py ${{ github.event.inputs.mode }} ${{ github.event.inputs.pick }}
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A docs/sounds sahmat/src/main/assets/sounds || true
+          git commit -m "Səslər yeniləndi (${{ github.event.inputs.mode }})" || echo "dəyişiklik yoxdur"
+          git push

@@ -1,0 +1,13 @@
+{
+ "select":   {"text": "Soft light wooden click of picking up a small chess piece, short, clean, cozy", "dur": 0.5},
+ "move":     {"text": "A wooden chess piece placed firmly on a wooden chess board, satisfying soft thud, close up", "dur": 0.6},
+ "capture":  {"text": "Wooden chess piece knocked over and sliding off a wooden board, quick playful clack and tumble", "dur": 0.9},
+ "correct":  {"text": "Bright cheerful magical chime with two rising sparkly notes, kids educational game success sound", "dur": 1.0},
+ "wrong":    {"text": "Soft friendly cartoon bonk with a gentle wobble, encouraging, not harsh, kids game", "dur": 0.7},
+ "check":    {"text": "Short dramatic playful orchestral alert sting, two quick brass stabs, board game tension", "dur": 1.0},
+ "mate":     {"text": "Triumphant short orchestral fanfare with a big timpani hit and cymbal, epic victory moment, kids game", "dur": 2.5},
+ "complete": {"text": "Joyful level complete jingle with xylophone, sparkles and a small cheering crowd, cheerful kids game", "dur": 3.0},
+ "hoot":     {"text": "Cute friendly cartoon owl giving two happy soft hoots, hoo hoo, playful", "dur": 1.2},
+ "whoosh":   {"text": "Quick magical whoosh with light sparkle as pieces fly onto a game board", "dur": 0.8},
+ "pop":      {"text": "Small cute bubbly pop, playful UI sound", "dur": 0.5}
+}
