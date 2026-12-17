@@ -69,6 +69,25 @@ def build(pick):
     json.dump(man, open(f'{OUT}/manifest.json', 'w'), indent=1)
     print('hazır:', len(man['voice']), 'cümlə,', len(man['sfx']), 'effekt')
 
+def inject():
+    # Faylların siyahısını tətbiqə yaz (APK və GitHub Pages versiyası)
+    man = json.load(open(f'{OUT}/manifest.json'))
+    for f in ('sahmat/src/main/assets/index.html', 'docs/sahmat/index.html'):
+        if not os.path.exists(f): continue
+        h = open(f, encoding='utf-8').read()
+        h = re.sub(r'const SOUND_FILES=/\*SFXMAN\*/\{[^;]*?\};', 'const SOUND_FILES=/*SFXMAN*/' + json.dumps(man['sfx']) + ';', h)
+        h = re.sub(r'const VOICE_FILES=/\*VOXMAN\*/\{[^;]*?\};', 'const VOICE_FILES=/*VOXMAN*/' + json.dumps(man['voice']) + ';', h)
+        open(f, 'w', encoding='utf-8').write(h)
+    import shutil
+    if os.path.exists('docs/sahmat'):
+        shutil.rmtree('docs/sahmat/sounds', ignore_errors=True); shutil.copytree(OUT, 'docs/sahmat/sounds')
+    print('siyahı tətbiqə yazıldı')
+
 if __name__ == '__main__':
-    mode = sys.argv[1] if len(sys.argv) > 1 else 'design'
-    design() if mode == 'design' else build(int(sys.argv[2]) if len(sys.argv) > 2 else 1)
+    mode = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    pick = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    if mode == 'design': design()
+    elif mode == 'build': build(pick); inject()
+    else:
+        if not os.path.exists(f'{PREV}/previews.json'): design()
+        build(pick); inject()
