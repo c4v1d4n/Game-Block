@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f6f54">
+<title>Şahmat Yolu</title>
+<style>
+:root{--bg:#f3ede2;--card:#fffdf8;--ink:#2a2622;--mute:#7b7266;--line:#e4dacb;--pri:#2f9e6e;--pri2:#23805a;--acc:#f0a02b;--bad:#e2513f;--good:#2f9e6e;--lt:#f0d9b5;--dk:#b58863;--sel:rgba(255,206,64,.62);--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.scr{display:none;min-height:100%;max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 14px 28px}
+.scr.on{display:block}
+h1,h2,h3{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;letter-spacing:-.3px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--pri);color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--pri2);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pri2)}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.btn.acc{background:var(--acc);box-shadow:0 4px 0 #c97f14}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px}
+/* top */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.brand b{font:800 21px "Trebuchet MS",sans-serif;white-space:nowrap}
+.pill{display:flex;align-items:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800;font-size:14px;white-space:nowrap}
+.icb{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.goal{background:var(--card);border-radius:var(--r);padding:12px 14px;border:2px solid var(--line);display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.goal .bar{flex:1;height:12px;border-radius:99px;background:#efe6d6;overflow:hidden}.goal .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#f6c04a);border-radius:99px;transition:width .6s}
+.goal small{color:var(--mute);font-weight:700}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.qc{border:0;border-radius:var(--r);padding:12px;text-align:left;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;gap:2px;min-height:86px;position:relative;box-shadow:0 3px 0 var(--line)}
+.qc:active{transform:translateY(2px);box-shadow:none}
+.qc .e{font-size:26px;line-height:1}.qc b{font-size:15px}.qc small{color:var(--mute);font-size:12.5px;line-height:1.25}
+.qc.big{grid-column:1/-1;background:var(--pri);color:#fff;border-color:var(--pri2);box-shadow:0 4px 0 var(--pri2);flex-direction:row;align-items:center;gap:12px;min-height:72px}
+.qc.big small{color:#d9f3e6}
+.qc .bd{position:absolute;top:8px;right:8px;background:var(--bad);color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:1px 8px}
+/* map */
+.step{margin:6px 0 4px;border-radius:var(--r);padding:14px 16px;color:#fff;display:flex;align-items:center;gap:12px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.step{border:0;width:100%;text-align:left;cursor:pointer}.step h2{font-size:20px}.step .chev{font-size:20px;transition:transform .25s;margin-left:6px}.step.open .chev{transform:rotate(180deg)}.stepc{display:none;padding-bottom:6px}.stepc.open{display:block;animation:drop .3s}@keyframes drop{from{opacity:0;transform:translateY(-8px)}}.sgap{height:10px}.step small{opacity:.9;font-weight:600}
+.step .sp{margin-left:auto;text-align:right;font-weight:800;font-size:14px;white-space:nowrap}
+.step.soon{background:#cbbfae!important;box-shadow:0 4px 0 #b3a693}
+.step.lock{filter:saturate(.35) brightness(.95)}
+.modn{text-align:center;color:var(--mute);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 6px;display:flex;align-items:center;gap:10px}
+.modn:before,.modn:after{content:"";flex:1;height:2px;background:var(--line)}
+.path{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 8px}
+.node{display:flex;flex-direction:column;align-items:center;gap:3px;width:120px;border:0;background:none;padding:0}
+.node .c{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--col);box-shadow:0 6px 0 rgba(0,0,0,.22),inset 0 -4px 0 rgba(0,0,0,.12);position:relative;transition:transform .1s}
+.node:active .c{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.node .c svg{width:46px;height:46px}
+.node.lock .c{background:#d9cfc0;box-shadow:0 6px 0 #c2b6a4}.node.lock .c svg{opacity:.45}
+.node.cur .c{outline:4px solid rgba(240,160,43,.55);outline-offset:4px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.node .t{font-weight:800;font-size:13.5px;text-align:center;line-height:1.2}
+.node .st{font-size:13px;letter-spacing:1px;color:#d3c6b3;height:16px}.node .st b{color:var(--acc)}
+.node.exam .c{border-radius:22px;width:78px}
+.soonbox{background:var(--card);border:2px dashed var(--line);border-radius:var(--r);padding:16px;text-align:center;color:var(--mute);font-weight:700;margin:8px 0 18px}
+.unl{margin:10px auto 18px;max-width:300px}
+/* lesson */
+.lt{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.prog{flex:1;height:14px;border-radius:99px;background:#e6dccb;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--pri);border-radius:99px;transition:width .4s}
+.owl{display:flex;align-items:flex-end;gap:10px;margin-bottom:12px;min-height:64px}
+.owl svg{width:62px;height:62px;flex:none}
+.say{position:relative;flex:1;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:600;font-size:15.5px}
+.say:before{content:"";position:absolute;left:-9px;bottom:16px;border:8px solid transparent;border-right-color:var(--line);border-left:0}
+.say b{color:var(--pri2)}
+.say .big{font:900 30px "Trebuchet MS",sans-serif;color:var(--pri);display:block;letter-spacing:1px}
+.say.ok{border-color:#9edcbf;background:#eefaf3}.say.no{border-color:#f2b2a8;background:#fff1ee}
+.thc{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.thc h3{font-size:21px;margin-bottom:6px;color:var(--pri2)}
+.thc p{margin:0 0 12px;font-size:16.5px}.thc p b{color:#b4621a}
+.under{display:flex;gap:10px;margin-top:14px}
+.under .btn{flex:1}
+.tools{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.tools button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-weight:800;font-size:14px;display:flex;gap:6px;align-items:center}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.opts button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px;font-weight:800;font-size:16px;text-align:left;box-shadow:0 3px 0 var(--line)}
+.opts button.ok{background:#e3f6ec;border-color:var(--good)}.opts button.no{background:#fde9e5;border-color:var(--bad)}
+.opts button:disabled{opacity:.45}
+.timer{height:10px;border-radius:99px;background:#e6dccb;overflow:hidden;margin-bottom:10px}.timer i{display:block;height:100%;background:var(--acc);width:100%}
+/* board */
+.bwrap{position:relative;width:100%;max-width:min(520px,calc(100vh - 290px));margin:0 auto;aspect-ratio:1;user-select:none;-webkit-user-select:none;touch-action:none}
+.board{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);border-radius:10px;overflow:hidden;box-shadow:0 0 0 5px #5e4128,0 8px 18px rgba(60,40,20,.3)}
+.sq{position:relative;display:flex;align-items:center;justify-content:center}
+.sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
+.sq .cf,.sq .cr{position:absolute;font-size:clamp(9px,2.4vw,12px);font-weight:800;pointer-events:none;opacity:.8}
+.sq .cr{left:3px;top:1px}.sq .cf{right:3px;bottom:0}
+.sq.l .cf,.sq.l .cr{color:var(--dk)}.sq.d .cf,.sq.d .cr{color:var(--lt)}
+.sq.hl:after,.sq.sel:after,.sq.last:after,.sq.mk:after,.sq.chk:after,.sq.hint:after,.sq.badf:after,.sq.goodf:after,.sq.danger:after{content:"";position:absolute;inset:0;pointer-events:none}
+.sq.hl:after{background:rgba(64,160,255,.38)}
+.sq.last:after{background:rgba(255,214,90,.38)}
+.sq.sel:after{background:var(--sel)}
+.sq.mk:after{background:rgba(47,158,110,.62)}
+.sq.danger:after{background:rgba(226,81,63,.4)}
+.sq.chk:after{background:radial-gradient(circle,rgba(255,40,20,.85) 0,rgba(255,40,20,.4) 45%,transparent 72%)}
+.sq.hint:after{box-shadow:inset 0 0 0 5px var(--acc);animation:pulse 1s infinite}
+.sq.badf:after{background:rgba(226,81,63,.7);animation:fade .7s forwards}
+.sq.goodf:after{background:rgba(47,158,110,.75);animation:fade .8s forwards}
+@keyframes fade{to{opacity:0}}@keyframes pulse{50%{opacity:.35}}
+.dot{position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(30,40,30,.28);pointer-events:none}
+.dot.cap{width:92%;height:92%;background:none;border:5px solid rgba(30,40,30,.28)}
+.pc{width:94%;height:94%;position:relative;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.pc.w{--pf:#fff;--ps:#111;--pd:#111}.pc.b{--pf:#1f1f1f;--ps:#000;--pd:#e6e6e6}
+body[data-board=green]{--lt:#eeeed2;--dk:#769656}body[data-board=blue]{--lt:#dee3e6;--dk:#8ca2ad}body[data-board=wood]{--lt:#eedcbf;--dk:#b78a5f}body[data-board=gray]{--lt:#e8e8e8;--dk:#a6a6a6}
+.starp{width:70%;height:70%;animation:tw 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{transform:scale(1.12) rotate(8deg)}}
+.arrows{position:absolute;inset:0;pointer-events:none;z-index:3}
+.fly{position:fixed;z-index:50;pointer-events:none}
+.drag{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-60%) scale(1.15)}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.promo{position:absolute;inset:0;background:rgba(30,25,20,.55);z-index:10;display:none;align-items:center;justify-content:center;border-radius:10px}
+.promo.on{display:flex}
+.promo div{background:#fff;border-radius:16px;padding:10px;display:flex;gap:6px}
+.promo button{width:64px;height:64px;border:2px solid var(--line);border-radius:12px;background:var(--lt);padding:4px}
+.mini{max-width:260px;margin:4px auto 10px;position:relative;aspect-ratio:1}
+.mini .board{box-shadow:0 0 0 4px #8a6440}
+/* result */
+.res{text-align:center;padding-top:30px}
+.res .stars{display:flex;justify-content:center;gap:8px;margin:18px 0}
+.res .stars svg{width:72px;height:72px;transform:scale(0);animation:popin .45s cubic-bezier(.2,1.6,.4,1) forwards}
+.res .stars svg.off{filter:grayscale(1) opacity(.35)}
+@keyframes popin{to{transform:scale(1)}}
+.res h1{font-size:30px;color:var(--pri2)}
+.xpb{display:inline-flex;gap:6px;align-items:center;background:#fff4dc;border:2px solid #f3d699;color:#a5640c;border-radius:99px;padding:6px 16px;font-weight:900;margin:10px 0 24px}
+.res .btn{margin-bottom:12px}
+/* play */
+.mv{display:flex;flex-wrap:wrap;gap:4px 10px;font:700 14px ui-monospace,Menlo,monospace;color:var(--mute);min-height:22px;margin:10px 2px;max-height:72px;overflow:auto}
+.mv b{color:var(--ink)}
+.seg{display:flex;background:#e9e0d0;border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;border-radius:11px;padding:10px 4px;font-weight:800;font-size:14.5px;color:var(--mute)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.lbl{font-weight:800;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.8px;margin:6px 2px}
+.ov{position:fixed;inset:0;background:rgba(40,30,20,.5);display:none;align-items:center;justify-content:center;z-index:80;padding:18px}
+.ov.on{display:flex}
+.ov .box{background:var(--card);border-radius:22px;padding:22px;max-width:400px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);max-height:90vh;overflow:auto}
+.ov h2{font-size:23px;margin-bottom:8px}.ov p{color:var(--mute);margin:0 0 16px}
+.ov .btn{margin-top:10px}
+.cf-p{position:fixed;top:-12px;width:10px;height:14px;z-index:90;pointer-events:none;border-radius:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#2a2622;color:#fff;padding:10px 18px;border-radius:14px;font-weight:700;z-index:95;transition:transform .3s;max-width:90vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.lvl{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}
+.lvl .bar{flex:1;height:10px;border-radius:99px;background:#efe6d6;overflow:hidden}.lvl .bar i{display:block;height:100%;background:var(--pri)}
+.stt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stt div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}.stt b{display:block;font-size:22px}.stt small{color:var(--mute);font-weight:700;font-size:12px}
+.acard{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.acard h3{margin-bottom:6px}
+.fl{display:block;font-weight:800;font-size:13px;color:var(--mute);margin:10px 0 4px}
+#admin input:not([type=radio]):not([type=checkbox]),#admin select,#admin textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink)}
+#admin textarea{margin-top:6px;resize:vertical}
+.err{color:var(--bad);font-weight:700;font-size:14px;min-height:4px;margin:8px 0}
+.note{color:var(--mute);font-size:13.5px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:700;margin-top:12px}.chk input{width:20px;height:20px}
+.alist{display:flex;flex-direction:column;gap:6px}
+.arow{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 10px;text-align:left;width:100%}
+button.arow b{min-width:44px}.arow>span{flex:1;font-size:14px}.arow>i{font-style:normal;font-weight:900;color:var(--pri)}.arow.today{border-color:var(--acc)}.arow em{font-style:normal;background:#fff4dc;color:#a5640c;border-radius:6px;padding:0 6px;font-size:12px;font-weight:800}
+.grow{flex:1;border:0;background:none;text-align:left;padding:2px 0}
+.mini-b{border:2px solid var(--line);background:#fff;border-radius:10px;min-width:38px;height:38px;font-weight:800}
+.mini-b:disabled{opacity:.35}
+.arow>span.sw,.sw{width:14px;height:36px;border-radius:6px;flex:none}
+.sws{display:flex;gap:8px;flex-wrap:wrap}.sws button{width:38px;height:38px;border-radius:10px;border:3px solid transparent}.sws button.on{border-color:var(--ink)}
+.sws.pcs button{background:#e9e0d0;padding:3px}.sws.pcs svg{width:100%;height:100%}
+.pal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.pal button{aspect-ratio:1;border:2px solid var(--line);border-radius:10px;background:var(--lt);padding:2px;display:flex;align-items:center;justify-content:center}.pal button.on{border-color:var(--pri);background:#d7f0e3;box-shadow:0 0 0 2px var(--pri)}.pal .pc{width:100%;height:100%}
+.tag{display:inline-flex;gap:6px;align-items:center;background:#eef6f1;border:2px solid #bfe2cf;border-radius:99px;padding:3px 10px;font:700 14px ui-monospace,monospace;margin:2px}.tag b{cursor:pointer;color:var(--bad)}
+@media (min-width:600px){.scr{padding-top:22px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+<symbol id="pP" viewBox="0 0 45 45"><g fill="var(--pf)" stroke="var(--ps)" stroke-width="1.5" stroke-linejoin="round"><path d="M12.5 37.5C12.5 33 16 31 22.5 31S32.5 33 32.5 37.5Z"/><path d="M17.3 31.2C18.6 26.4 20.2 23 20.6 20.6H24.4C24.8 23 26.4 26.4 27.7 31.2Z"/><ellipse cx="22.5" cy="20.2" rx="5.4" ry="1.7"/><circle cx="22.5" cy="13.8" r="4.8"/></g></symbol>
+<symbol id="pR" viewBox="0 0 45 45"><g fill="var(--pf)" stroke="var(--ps)" stroke-width="1.5" stroke-linejoin="round"><path d="M10.5 38V34.5H34.5V38Z"/><path d="M12.5 34.5L14 31.5H31L32.5 34.5Z"/><path d="M15 31.5L16 16.5H29L30 31.5Z"/><path d="M13.5 16.5L12.5 13.5H32.5L31.5 16.5Z"/><path d="M12.5 13.5V8.5H16.5V10.8H20.5V8.5H24.5V10.8H28.5V8.5H32.5V13.5Z"/></g><path d="M16.5 19H28.5M16.2 29H28.8" stroke="var(--pd)" stroke-width="1" fill="none"/></symbol>
+<symbol id="pB" viewBox="0 0 45 45"><g fill="var(--pf)" stroke="var(--ps)" stroke-width="1.5" stroke-linejoin="round"><path d="M11.5 38C11.5 35.5 13 34.5 15 34.5H30C32 34.5 33.5 35.5 33.5 38Z"/><path d="M15.5 34.5C16.6 30.5 18.2 28.5 19 26H26C26.8 28.5 28.4 30.5 29.5 34.5Z"/><ellipse cx="22.5" cy="25.6" rx="6" ry="1.8"/><path d="M22.5 9.8C27.6 13.6 30.2 17.8 29.1 21.3C28.4 23.4 26 24.2 22.5 24.2S16.6 23.4 15.9 21.3C14.8 17.8 17.4 13.6 22.5 9.8Z"/><circle cx="22.5" cy="7.6" r="2.3"/></g><path d="M24.6 13.6L21.2 18.4M20 17.2H25" stroke="var(--pd)" stroke-width="1.2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="pN" viewBox="0 0 45 45"><g fill="var(--pf)" stroke="var(--ps)" stroke-width="1.5" stroke-linejoin="round"><path d="M11.5 38.5V37C11.5 35.8 12.4 35 13.6 35H31.4C32.6 35 33.5 35.8 33.5 37V38.5Z"/><path d="M14 35C14 31.5 15.5 29 17.6 27C19.8 24.9 21.8 22.6 22.2 19.6C21 21.2 19.2 21.7 17.6 21.2L15.5 23.8C14.9 24.5 14 24.7 13.2 24.3L11.6 23.5C10.6 23 10.3 21.9 10.8 21L13.7 15.6C15.6 12.1 18.6 9.9 21.4 9L21.8 6.2C21.8 6.2 23.8 7.2 24.8 8.7C29.6 11.2 33.4 17.5 32.6 35Z"/></g><circle cx="17.6" cy="14.8" r="1.1" fill="var(--pd)"/><circle cx="12.4" cy="21.4" r=".6" fill="var(--pd)"/><path d="M25.5 10.5C28.5 13.5 30.3 18 30.6 24" stroke="var(--pd)" stroke-width="1" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="pQ" viewBox="0 0 45 45"><g fill="var(--pf)" stroke="var(--ps)" stroke-width="1.5" stroke-linejoin="round"><path d="M10.5 38C10.5 35.5 12 34 14.5 34H30.5C33 34 34.5 35.5 34.5 38Z"/><path d="M13.6 34L16 23.6H29L31.4 34Z"/><path d="M12 23.4L9.5 13L15 18.5L17 10.5L20.3 17.5L22.5 9L24.7 17.5L28 10.5L30 18.5L35.5 13L33 23.4Z"/><ellipse cx="22.5" cy="23.4" rx="10.6" ry="1.8"/><circle cx="9.5" cy="12" r="2"/><circle cx="17" cy="9.5" r="2"/><circle cx="22.5" cy="8" r="2"/><circle cx="28" cy="9.5" r="2"/><circle cx="35.5" cy="12" r="2"/></g><path d="M15 30H30" stroke="var(--pd)" stroke-width="1" fill="none"/></symbol>
+<symbol id="pK" viewBox="0 0 45 45"><g fill="var(--pf)" stroke="var(--ps)" stroke-width="1.5" stroke-linejoin="round"><path d="M10.5 38C10.5 35.5 12 34 14.5 34H30.5C33 34 34.5 35.5 34.5 38Z"/><path d="M13.6 34L16.4 24.6H28.6L31.4 34Z"/><path d="M13.4 24.6C10.2 18.5 15.4 14.2 19.6 17.3C21 18.4 22 19.9 22.5 21.4C23 19.9 24 18.4 25.4 17.3C29.6 14.2 34.8 18.5 31.6 24.6Z"/><ellipse cx="22.5" cy="24.6" rx="9.2" ry="1.7"/><path d="M21.3 5.5H23.7V8.3H26.4V10.7H23.7V17H21.3V10.7H18.6V8.3H21.3Z"/></g><path d="M15 30H30" stroke="var(--pd)" stroke-width="1" fill="none"/></symbol>
+  <symbol id="star" viewBox="0 0 100 100"><path d="M50 6L62 36L94 38L69 58L77 90L50 72L23 90L31 58L6 38L38 36Z" fill="#ffc531" stroke="#e08e0b" stroke-width="5" stroke-linejoin="round"/><path d="M38 40L44 32" stroke="#fff6c9" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="owl" viewBox="0 0 100 100"><ellipse cx="50" cy="62" rx="31" ry="33" fill="#8a5a36"/><path d="M22 40L18 18L36 32Z M78 40L82 18L64 32Z" fill="#8a5a36"/><ellipse cx="50" cy="70" rx="19" ry="21" fill="#f0d3a4"/><path d="M38 64q4 4 8 0M50 64q4 4 8 0M44 74q4 4 8 0" stroke="#d2a873" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="37" cy="46" r="13" fill="#fff"/><circle cx="63" cy="46" r="13" fill="#fff"/><circle cx="39" cy="47" r="6" fill="#2a2622"/><circle cx="61" cy="47" r="6" fill="#2a2622"/><circle cx="41" cy="45" r="2" fill="#fff"/><circle cx="63" cy="45" r="2" fill="#fff"/><path d="M45 55L50 63L55 55Z" fill="#f0a02b"/><path d="M28 22L50 12L72 22L50 32Z" fill="#2a2622"/><rect x="40" y="22" width="20" height="9" fill="#2a2622"/><path d="M72 22V36" stroke="#f0a02b" stroke-width="2.5"/><circle cx="72" cy="38" r="3" fill="#f0a02b"/><path d="M30 92q6-6 12 0M58 92q6-6 12 0" stroke="#f0a02b" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+
+<!-- HOME -->
+<section class="scr" id="home">
+ <div class="top"><div class="brand"><svg width="38" height="38"><use href="#owl"/></svg><b>Şahmat Yolu</b></div>
+  <span class="pill" title="Ardıcıl günlər">🔥 <span id="hStreak">0</span></span><span class="pill" title="Ulduzlar">⭐ <span id="hStars">0</span></span>
+  <button class="icb" id="hProf" aria-label="Profil">👤</button></div>
+ <div class="goal"><span style="font-size:24px">🎯</span><div style="flex:1"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px"><span>Gündəlik hədəf</span><small id="gTxt">0/10</small></div><div class="bar"><i id="gBar" style="width:0"></i></div></div></div>
+ <div class="cards" id="hCards"></div>
+ <div id="map"></div>
+</section>
+
+<!-- LESSON -->
+<section class="scr" id="lesson">
+ <div class="lt"><button class="icb" id="lClose" aria-label="Bağla">✕</button><div class="prog"><i id="lProg"></i></div><span class="pill" id="lCount">1/5</span></div>
+ <div id="lBody"></div>
+</section>
+
+<!-- RESULT -->
+<section class="scr" id="result"><div class="res" id="rBody"></div></section>
+
+<!-- PLAY -->
+<section class="scr" id="play">
+ <div class="lt"><button class="icb" id="pClose" aria-label="Geri">←</button><h2 style="flex:1;font-size:20px">Bota qarşı oyna</h2><button class="icb" id="pMenu" aria-label="Menyu">⋯</button></div>
+ <div id="pSetup">
+  <div class="owl"><svg><use href="#owl"/></svg><div class="say">Öyrəndiklərini sına! Rəqibini seç.</div></div>
+  <div class="lbl">Rəqib</div>
+  <div class="seg" id="pLvl"><button data-v="0">🐣 Asan</button><button data-v="1">🦊 Orta</button><button data-v="2">🦉 Çətin</button></div>
+  <div class="lbl">Rəngin</div>
+  <div class="seg" id="pCol"><button data-v="w">⚪ Ağ</button><button data-v="b">⚫ Qara</button><button data-v="r">🎲 Təsadüfi</button></div>
+  <div style="height:8px"></div><button class="btn" id="pStart">Oyuna başla</button>
+ </div>
+ <div id="pGame" hidden>
+  <div class="owl" style="min-height:0"><svg style="width:44px;height:44px"><use href="#owl"/></svg><div class="say" id="pSay">Sənin gedişindir</div></div>
+  <div class="bwrap" id="pBoard"></div>
+  <div class="mv" id="pMoves"></div>
+  <div class="tools"><button id="pUndo">↶ Geri al</button><button id="pFlip">⇅ Çevir</button><button id="pResign">🏳 Təslim</button></div>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section class="scr" id="prof">
+ <div class="lt"><button class="icb" id="fClose" aria-label="Geri">←</button><h2 style="flex:1;font-size:20px">Profil</h2></div>
+ <div id="fBody"></div>
+</section>
+
+<div class="ov" id="ov"><div class="box" id="ovBox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* Şahmat mühərriki: hüquqi gedişlər, şah/mat/pat, sadə süni intellekt */
+const C=(()=>{
+const FILES='abcdefgh';
+const sqName=s=>FILES[s&7]+((s>>3)+1);
+const sqIdx=n=>(n.charCodeAt(0)-97)+(+n[1]-1)*8;
+const isW=p=>p&&p===p.toUpperCase();
+const col=p=>p?(isW(p)?'w':'b'):null;
+function parse(fen){const [bd,t,c,e,h,f]=fen.trim().split(/\s+/);const b=Array(64).fill('');let r=7,fi=0;
+ for(const ch of bd){if(ch==='/'){r--;fi=0}else if(/\d/.test(ch))fi+=+ch;else{b[r*8+fi]=ch;fi++}}
+ return{b,turn:t||'w',castle:c&&c!=='-'?c:'',ep:e&&e!=='-'?sqIdx(e):-1,half:+h||0,full:+f||1}}
+function fen(p){let s='';for(let r=7;r>=0;r--){let e=0;for(let f=0;f<8;f++){const x=p.b[r*8+f];if(!x)e++;else{if(e)s+=e;e=0;s+=x}}if(e)s+=e;if(r)s+='/'}
+ return`${s} ${p.turn} ${p.castle||'-'} ${p.ep>=0?sqName(p.ep):'-'} ${p.half} ${p.full}`}
+const N=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]],K=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+const RD=[[1,0],[-1,0],[0,1],[0,-1]],BD=[[1,1],[1,-1],[-1,1],[-1,-1]];
+const on=(f,r)=>f>=0&&f<8&&r>=0&&r<8;
+function attacked(p,s,by){const f0=s&7,r0=s>>3,b=p.b,up=by==='w';
+ const P=up?'P':'p',Nn=up?'N':'n',B=up?'B':'b',R=up?'R':'r',Q=up?'Q':'q',Kk=up?'K':'k';
+ const pr=r0+(up?-1:1);for(const df of[-1,1])if(on(f0+df,pr)&&b[pr*8+f0+df]===P)return true;
+ for(const[a,c]of N)if(on(f0+a,r0+c)&&b[(r0+c)*8+f0+a]===Nn)return true;
+ for(const[a,c]of K)if(on(f0+a,r0+c)&&b[(r0+c)*8+f0+a]===Kk)return true;
+ for(const[dirs,x]of[[RD,R],[BD,B]])for(const[a,c]of dirs){let f=f0+a,r=r0+c;while(on(f,r)){const q=b[r*8+f];if(q){if(q===x||q===Q)return true;break}f+=a;r+=c}}
+ return false}
+const kingSq=(p,c)=>p.b.indexOf(c==='w'?'K':'k');
+function inCheck(p,c=p.turn){const k=kingSq(p,c);return k>=0&&attacked(p,k,c==='w'?'b':'w')}
+function pseudo(p){const out=[],b=p.b,me=p.turn,op=me==='w'?'b':'w';
+ for(let s=0;s<64;s++){const x=b[s];if(!x||col(x)!==me)continue;const t=x.toLowerCase(),f0=s&7,r0=s>>3;
+  const add=(to,fl)=>out.push({from:s,to,p:x,cap:b[to]||(fl==='ep'?(me==='w'?'p':'P'):''),fl:fl||''});
+  if(t==='p'){const d=me==='w'?1:-1,start=me==='w'?1:6,last=me==='w'?7:0,r1=r0+d;
+   const push=(to,fl)=>{if((to>>3)===last)for(const pr of'qrbn')out.push({from:s,to,p:x,cap:b[to],fl:fl||'',promo:me==='w'?pr.toUpperCase():pr});else add(to,fl)};
+   if(on(f0,r1)&&!b[r1*8+f0]){push(r1*8+f0);if(r0===start&&!b[(r0+2*d)*8+f0])add((r0+2*d)*8+f0,'dbl')}
+   for(const df of[-1,1])if(on(f0+df,r1)){const to=r1*8+f0+df;if(b[to]&&col(b[to])===op)push(to);else if(to===p.ep)add(to,'ep')}
+  }else if(t==='n'||t==='k'){for(const[a,c]of t==='n'?N:K){if(!on(f0+a,r0+c))continue;const to=(r0+c)*8+f0+a;if(!b[to]||col(b[to])===op)add(to)}
+   if(t==='k'){const R0=me==='w'?0:56,kc=me==='w'?'K':'k',qc=me==='w'?'Q':'q',rk=me==='w'?'R':'r';
+    if(s===R0+4&&!inCheck(p,me)){
+     if(p.castle.includes(kc)&&b[R0+7]===rk&&!b[R0+5]&&!b[R0+6]&&!attacked(p,R0+5,op)&&!attacked(p,R0+6,op))add(R0+6,'O-O');
+     if(p.castle.includes(qc)&&b[R0]===rk&&!b[R0+1]&&!b[R0+2]&&!b[R0+3]&&!attacked(p,R0+3,op)&&!attacked(p,R0+2,op))add(R0+2,'O-O-O')}}
+  }else{const dirs=t==='r'?RD:t==='b'?BD:RD.concat(BD);for(const[a,c]of dirs){let f=f0+a,r=r0+c;while(on(f,r)){const to=r*8+f;if(b[to]){if(col(b[to])===op)add(to);break}add(to);f+=a;r+=c}}}
+ }return out}
+function make(p,m){const b=p.b.slice(),me=p.turn;b[m.to]=m.promo||m.p;b[m.from]='';
+ if(m.fl==='ep')b[m.to+(me==='w'?-8:8)]='';
+ if(m.fl==='O-O'){b[m.to-1]=b[m.to+1];b[m.to+1]=''}if(m.fl==='O-O-O'){b[m.to+1]=b[m.to-2];b[m.to-2]=''}
+ let c=p.castle;const strip=(s,ch)=>{if(m.from===s||m.to===s)c=c.replace(ch,'')};
+ if(m.p==='K')c=c.replace('K','').replace('Q','');if(m.p==='k')c=c.replace('k','').replace('q','');
+ strip(7,'K');strip(0,'Q');strip(63,'k');strip(56,'q');
+ return{b,turn:me==='w'?'b':'w',castle:c,ep:m.fl==='dbl'?(m.from+m.to)/2:-1,half:(m.cap||m.p.toLowerCase()==='p')?0:p.half+1,full:p.full+(me==='b'?1:0)}}
+function moves(p){const me=p.turn;return pseudo(p).filter(m=>{const q=make(p,m);return!inCheck(q,me)})}
+function status(p){const ms=moves(p);if(ms.length)return inCheck(p)?'check':'';return inCheck(p)?'mate':'stalemate'}
+const uci=m=>sqName(m.from)+sqName(m.to)+(m.promo?m.promo.toLowerCase():'');
+function find(p,u){return moves(p).find(m=>uci(m)===u||(u.length===4&&m.promo&&uci(m).slice(0,4)===u&&m.promo.toLowerCase()==='q'))}
+const LET={K:'Ş',Q:'V',R:'T',B:'F',N:'A'};
+function san(p,m){if(m.fl==='O-O'||m.fl==='O-O-O')return m.fl;const t=m.p.toUpperCase();let s='';
+ if(t==='P'){if(m.cap)s=FILES[m.from&7]+'x';s+=sqName(m.to);if(m.promo)s+='='+LET[m.promo.toUpperCase()]}
+ else{s=LET[t];const amb=moves(p).filter(o=>o.p===m.p&&o.to===m.to&&o.from!==m.from);if(amb.length){if(amb.every(o=>(o.from&7)!==(m.from&7)))s+=FILES[m.from&7];else s+=sqName(m.from)[1]}if(m.cap)s+='x';s+=sqName(m.to)}
+ const q=make(p,m),st=status(q);return s+(st==='mate'?'#':st==='check'?'+':'')}
+/* ---- AI ---- */
+const VAL={p:100,n:310,b:325,r:500,q:900,k:0};
+const PST_N=[-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,5,5,0,-20,-40,-30,5,10,15,15,10,5,-30,-30,0,15,20,20,15,0,-30,-30,5,15,20,20,15,5,-30,-30,0,10,15,15,10,0,-30,-40,-20,0,0,0,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50];
+const CEN=s=>{const f=s&7,r=s>>3;return-(Math.abs(3.5-f)+Math.abs(3.5-r))};
+function evalPos(p){let s=0,mat=0;for(let i=0;i<64;i++){const x=p.b[i];if(!x)continue;const t=x.toLowerCase(),w=isW(x);mat+=VAL[t];}
+ const endg=mat<2600;
+ for(let i=0;i<64;i++){const x=p.b[i];if(!x)continue;const t=x.toLowerCase(),w=isW(x),rr=w?i:(7-(i>>3))*8+(i&7);let v=VAL[t];
+  if(t==='n'||t==='b')v+=PST_N[rr]*.6;else if(t==='p')v+=(rr>>3)*(endg?14:6)+(((i&7)===3||(i&7)===4)&&(rr>>3)>=3?10:0);else if(t==='k')v+=endg?CEN(i)*12:((rr>>3)===0&&((i&7)<3||(i&7)>5)?20:-10);else if(t==='q'||t==='r')v+=CEN(i)*1.5;
+  s+=w?v:-v}
+ /* endgame: push lone king to edge */
+ if(endg){const wk=kingSq(p,'w'),bk=kingSq(p,'b');if(wk>=0&&bk>=0){const dist=Math.abs((wk&7)-(bk&7))+Math.abs((wk>>3)-(bk>>3));
+  const lead=s;if(lead>300)s+=(-CEN(bk))*18+(14-dist)*8;else if(lead<-300)s-=(-CEN(wk))*18+(14-dist)*8}}
+ return p.turn==='w'?s:-s}
+function order(p,ms){return ms.map(m=>({m,k:(m.cap?10*VAL[m.cap.toLowerCase()]-VAL[m.p.toLowerCase()]/10:0)+(m.promo?800:0)})).sort((a,b)=>b.k-a.k).map(x=>x.m)}
+let nodes=0;
+function qs(p,a,b,d){nodes++;const st=evalPos(p);if(st>=b)return st;if(st>a)a=st;if(d<=0)return st;
+ for(const m of order(p,moves(p).filter(m=>m.cap||m.promo))){const v=-qs(make(p,m),-b,-a,d-1);if(v>=b)return v;if(v>a)a=v}return a}
+function ab(p,d,a,b,ply){nodes++;const ms=moves(p);if(!ms.length)return inCheck(p)?-100000+ply:0;if(p.half>=100)return 0;
+ if(d<=0)return qs(p,a,b,4);
+ for(const m of order(p,ms)){const v=-ab(make(p,m),d-1,-b,-a,ply+1);if(v>=b)return v;if(v>a)a=v}return a}
+function best(p,depth=3,rand=0,budget=60000){nodes=0;let ms=order(p,moves(p));if(!ms.length)return null;let scored=[];
+ for(let d=1;d<=depth;d++){scored=[];let a=-1e9;for(const m of ms){const v=-ab(make(p,m),d-1,-1e9,1e9,1);scored.push({m,v});}
+  scored.sort((x,y)=>y.v-x.v);ms=scored.map(x=>x.m);if(scored[0].v>90000||nodes>budget)break}
+ if(rand>0){const top=scored[0].v;const ok=scored.filter(x=>x.v>=top-rand&&x.v>-90000);return ok[Math.random()*ok.length|0].m}
+ return scored[0].m}
+function mateIn1(p){return moves(p).filter(m=>status(make(p,m))==='mate')}
+return{parse,fen,moves,make,status,inCheck,attacked,uci,find,san,best,mateIn1,sqName,sqIdx,isW,col,LET,evalPos,pseudo};
+})();
+
+</script>
+<script>
+/* Kurs məzmunu: pillələr → modullar → dərslər → nəzəriyyə + tapşırıqlar */
+const EMPTY='8/8/8/8/8/8/8/8 w - - 0 1',START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const FILE=f=>[1,2,3,4,5,6,7,8].map(r=>f+r),RANK=r=>'abcdefgh'.split('').map(f=>f+r);
+const COURSE=[
+{id:'s1',n:'Qaydalar',sub:'Lövhə, fiqurlar, mat',color:'#2f9e6e',icon:'P',mods:[
+ {n:'Lövhə',ls:[
+  {id:'board',n:'Şahmat lövhəsi',th:[
+   {h:'64 xana',p:'Şahmat lövhəsində **64 xana** var: 32 açıq və 32 tünd. Lövhəni elə qoyuruq ki, **sağ aşağı künc açıq** xana olsun.',fen:EMPTY,hl:['h1']},
+   {h:'Xətlər və cərgələr',p:'Şaquli sıralar **xətlər**dir, onları hərflərlə adlandırırıq: a-dan h-a qədər. Üfüqi sıralar **cərgələr**dir: 1-dən 8-ə qədər.',fen:EMPTY,hl:FILE('e').concat(RANK('4'))},
+   {h:'Xananın adı',p:'Hər xananın öz adı var: əvvəl **hərf**, sonra **rəqəm**. İşarələnmiş xana **e4**-dür, yəni e xətti ilə 4-cü cərgənin kəsişməsi.',fen:EMPTY,hl:['e4']},
+   {h:'Mərkəz',p:'Lövhənin ortasındakı 4 xana (**d4, e4, d5, e5**) mərkəzdir. Mərkəzdəki fiqurlar daha güclü olur.',fen:EMPTY,hl:['d4','e4','d5','e5']}],
+  tasks:[
+   {t:'find',q:'Bu xanaları ardıcıl tap',seq:['e4','d5','a1','h8','c6','f3']},
+   {t:'mark',q:'**e** xəttinin bütün 8 xanasını işarələ',set:FILE('e')},
+   {t:'mark',q:'**4-cü** cərgənin bütün xanalarını işarələ',set:RANK('4')},
+   {t:'mark',q:'**a1–h8** diaqonalını işarələ',set:['a1','b2','c3','d4','e5','f6','g7','h8']},
+   {t:'mark',q:'Mərkəzin 4 xanasını işarələ',set:['d4','e4','d5','e5']},
+   {t:'quiz',q:'Lövhənin sağ aşağı küncündəki xana hansı rəngdədir?',opts:['Açıq','Tünd'],a:0},
+   {t:'drill',q:'Sürət oyunu: 30 saniyədə 10 xana tap! Hər səhv 3 saniyə aparır.',n:10,time:30}]},
+  {id:'setup',n:'Başlanğıc düzülüş',th:[
+   {h:'Fiqurlar yerində',p:'Oyun başlayanda ağlar **1-ci və 2-ci**, qaralar **7-ci və 8-ci** cərgələrdə durur. İkinci cərgədə 8 piyada dayanır.',fen:START},
+   {h:'Künclərdən ortaya',p:'Künclərdə **toplar**, onların yanında **atlar**, sonra **fillər**. Ortada **vəzir** və **şah** durur.',fen:START,hl:['a1','h1','b1','g1','c1','f1']},
+   {h:'Vəzir öz rəngini sevir',p:'Ağ vəzir **açıq** xanada (d1), qara vəzir **tünd** xanada (d8) durur. Şahlar e xəttində dayanır.',fen:START,hl:['d1','d8']}],
+  tasks:[
+   {t:'find',q:'Ağ **şahın** xanasını tap',seq:['e1'],fen:START},
+   {t:'find',q:'Qara **vəzirin** xanasını tap',seq:['d8'],fen:START},
+   {t:'mark',q:'İki ağ **atı** işarələ',set:['b1','g1'],fen:START},
+   {t:'mark',q:'Qara **filləri** işarələ',set:['c8','f8'],fen:START},
+   {t:'quiz',q:'Ağ vəzir başlanğıcda hansı xanada durur?',opts:['d1','e1','d8'],a:0},
+   {t:'quiz',q:'Hər tərəfin neçə piyadası var?',opts:['6','8','10'],a:1}]}]},
+ {n:'Fiqurlar',ls:[
+  {id:'rook',n:'Top',th:[{h:'Top',p:'**Top** düz xətlər üzrə gedir: irəli, geri, sağa və sola, istənilən qədər xana. Fiqurların üstündən tullana bilmir.',fen:'8/8/8/8/3R4/8/8/8 w - - 0 1',dots:'d4'}],
+  tasks:[
+   {t:'stars',q:'Topla bütün ulduzları yığ',fen:'8/8/8/8/8/8/8/R7 w - - 0 1',stars:['a6','f6','f2'],par:3},
+   {t:'stars',q:'Ulduzları yığ',fen:'8/8/8/8/3R4/8/8/8 w - - 0 1',stars:['d8','h8','h1','a1'],par:4},
+   {t:'stars',q:'Qara fiqurları vur',fen:'4n3/8/8/p3p3/8/8/8/R7 w - - 0 1',par:3},
+   {t:'quiz',q:'Boş lövhədə top neçə xanaya gedə bilər?',fen:'8/8/8/8/8/2R5/8/8 w - - 0 1',opts:['8','14','16'],a:1}]},
+  {id:'bishop',n:'Fil',th:[{h:'Fil',p:'**Fil** diaqonal üzrə istənilən qədər gedir. Açıq xanadakı fil həmişə açıq xanalarda, tünd xanadakı fil həmişə tünd xanalarda qalır.',fen:'8/8/8/8/3B4/8/8/8 w - - 0 1',dots:'d4'}],
+  tasks:[
+   {t:'stars',q:'Fillə ulduzları yığ',fen:'8/8/8/8/8/8/8/2B5 w - - 0 1',stars:['e3','g5','d8'],par:3},
+   {t:'stars',q:'Ulduzları yığ',fen:'8/8/8/8/8/8/8/5B2 w - - 0 1',stars:['b5','e8','h5'],par:3},
+   {t:'stars',q:'Qara piyadaları vur',fen:'8/6p1/7p/8/3p4/8/8/B7 w - - 0 1',par:3},
+   {t:'quiz',q:'Açıq xanadakı fil tünd xanaya gedə bilərmi?',opts:['Bəli','Xeyr'],a:1}]},
+  {id:'queen',n:'Vəzir',th:[{h:'Vəzir',p:'**Vəzir** ən güclü fiqurdur: top kimi düz, fil kimi diaqonal, istənilən qədər gedir.',fen:'8/8/8/8/3Q4/8/8/8 w - - 0 1',dots:'d4'}],
+  tasks:[
+   {t:'stars',q:'Vəzirlə ulduzları yığ',fen:'8/8/8/8/8/8/8/3Q4 w - - 0 1',stars:['d7','a4','h4'],par:3},
+   {t:'stars',q:'Qara fiqurları vur',fen:'n6b/8/8/8/8/8/8/Q6r w - - 0 1',par:3},
+   {t:'stars',q:'Ulduzları yığ',fen:'8/8/8/8/4Q3/8/8/8 w - - 0 1',stars:['g2','b7','b1','h7'],par:4}]},
+  {id:'king',n:'Şah',th:[
+   {h:'Şah',p:'**Şah** istənilən tərəfə yalnız **1 xana** gedir. O, ən vacib fiqurdur: şahı itirən oyunu uduzur.',fen:'8/8/8/8/3K4/8/8/8 w - - 0 1',dots:'d4'},
+   {h:'Təhlükəli xanalar',p:'Şah heç vaxt rəqib fiqurunun vurduğu xanaya gedə bilməz.',fen:'8/8/8/8/8/8/r7/4K3 w - - 0 1',hl:['d2','e2','f2'],bad:1}],
+  tasks:[
+   {t:'stars',q:'Şahla ulduzları yığ',fen:'8/8/8/8/8/8/8/4K3 w - - 0 1',stars:['e3','g3'],par:4},
+   {t:'stars',q:'Ulduzları yığ',fen:'7K/8/8/8/8/8/8/8 w - - 0 1',stars:['f6','d6'],par:4},
+   {t:'quiz',q:'Ağ şah **e2** xanasına gedə bilərmi?',fen:'4k3/8/8/8/8/8/r7/4K3 w - - 0 1',hl:['e2'],opts:['Bəli','Xeyr — a2-dəki top e2-ni vurur'],a:1}]},
+  {id:'knight',n:'At',th:[{h:'At',p:'**At** "Г" hərfi kimi gedir: 2 xana düz, sonra 1 xana yana. At yeganə fiqurdur ki, başqa fiqurların **üstündən tullana** bilir.',fen:'8/8/8/8/3N4/8/8/8 w - - 0 1',dots:'d4'}],
+  tasks:[
+   {t:'stars',q:'Atla ulduzları yığ',fen:'8/8/8/8/8/8/8/1N6 w - - 0 1',stars:['c3','d5'],par:2},
+   {t:'stars',q:'Ulduzları yığ',fen:'8/8/8/8/8/8/8/6N1 w - - 0 1',stars:['f3','h4','g6'],par:3},
+   {t:'stars',q:'Ulduzları yığ',fen:'8/8/8/8/8/8/8/N7 w - - 0 1',stars:['b3','c5','e6','f8'],par:4},
+   {t:'stars',q:'At fiqurların üstündən tullanır — ulduzları yığ',fen:'8/8/8/8/8/8/PPP5/RN6 w - - 0 1',stars:['c3','b5'],par:2,only:'b1'}]},
+  {id:'pawn',n:'Piyada',th:[
+   {h:'Piyada',p:'**Piyada** yalnız **irəli 1 xana** gedir. İlk gedişində **2 xana** da gedə bilər. Geri getmir.',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',dots:'e2'},
+   {h:'Piyada çəpinə vurur',p:'Piyada düz gedir, amma **çəpinə vurur**: irəlidəki diaqonal xanada olan rəqib fiqurunu götürür.',fen:'8/8/8/2n1p3/3P4/8/8/8 w - - 0 1',hl:['c5','e5']}],
+  tasks:[
+   {t:'move',q:'Piyadanı bir dəfəyə **2 xana** irəli apar',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',ok:['e2e4']},
+   {t:'stars',q:'Piyada ilə ulduza çat',fen:'8/8/8/8/8/8/4P3/8 w - - 0 1',stars:['e5'],par:2},
+   {t:'move',q:'Qara **atı** vur',fen:'8/8/8/2n1p3/3P4/8/8/8 w - - 0 1',ok:['d4c5']},
+   {t:'stars',q:'Piyada ilə qara piyadaları vur',fen:'8/8/8/4p3/3p4/2p5/1P6/8 w - - 0 1',par:3},
+   {t:'quiz',q:'Piyada geri gedə bilərmi?',opts:['Bəli','Xeyr'],a:1}]},
+  {id:'capture',n:'Vurmaq',th:[{h:'Vurmaq',p:'Fiqur rəqib fiqurunun durduğu xanaya gedəndə onu **vurur** və lövhədən götürür. Öz fiqurunu vurmaq olmaz.',fen:'8/8/8/3n4/8/8/8/3Q4 w - - 0 1',arrows:[['d1','d5']]}],
+  tasks:[
+   {t:'stars',q:'Vəzirlə bütün qara fiqurları vur',fen:'r7/8/8/n2b4/8/8/8/3Q4 w - - 0 1',par:3},
+   {t:'stars',q:'Atla bütün qara fiqurları vur',fen:'8/8/4p3/6p1/3N4/5p2/8/8 w - - 0 1',par:3},
+   {t:'stars',q:'Top və fillə vur',fen:'8/p5p1/8/8/2p5/8/8/R4B2 w - - 0 1',par:3}]},
+  {id:'protect',n:'Müdafiə',th:[
+   {h:'Fiqurlarını qoru',p:'Rəqib fiquruna hücum edirsə, onu xilas et: **qaçır**, ya da başqa fiqurla **müdafiə et**. Müdafiə olunan fiquru vuran rəqib özü də itirir.',fen:'3r4/8/8/8/3N4/2P5/8/8 w - - 0 1',arrows:[['d8','d4','rgba(226,81,63,.85)']]}],
+  tasks:[
+   {t:'move',q:'Topu təhlükədən qaçır',fen:'8/8/5b2/8/3R4/8/8/8 w - - 0 1',goal:'safe'},
+   {t:'move',q:'Vəzirə hücum var — onu xilas et',fen:'8/8/8/2n5/4Q3/8/8/8 w - - 0 1',goal:'safe'},
+   {t:'move',q:'Atı qoru: qaç və ya müdafiə et',fen:'3r4/8/8/8/3N4/8/2P5/8 w - - 0 1',goal:'safe'},
+   {t:'move',q:'Piyada iki fiqura hücum edir — hər ikisini xilas et!',fen:'8/8/8/3p4/2B1N3/8/8/8 w - - 0 1',goal:'safe'}]},
+  {id:'values',n:'Fiqurların dəyəri',th:[
+   {h:'Kim daha dəyərlidir?',p:'Fiqurları xalla ölçürük: **piyada 1**, **at 3**, **fil 3**, **top 5**, **vəzir 9**. Şahın qiyməti yoxdur — onu itirmək oyunu itirmək deməkdir.',fen:'8/8/8/8/8/8/PNBRQK2/8 w - - 0 1'},
+   {h:'Ucuz verib baha al',p:'Yaxşı oyunçu dəyərli fiqurunu ucuz fiqura dəyişmir. Müdafiə olunan fiqura hücum edəndə hesabla: nə verirsən, nə alırsan?'}],
+  tasks:[
+   {t:'quiz',q:'Hansı daha dəyərlidir?',opts:['Top','At'],a:0},
+   {t:'quiz',q:'Vəzir neçə xal dəyərindədir?',opts:['5','7','9'],a:2},
+   {t:'move',q:'Ən dəyərli qara fiquru vur',fen:'8/8/3p1r2/6b1/4N3/8/8/8 w - - 0 1',ok:['e4f6']},
+   {t:'move',q:'Ən dəyərli qara fiquru vur',fen:'8/3n2p1/8/8/r2Q4/8/8/8 w - - 0 1',ok:['d4a4']},
+   {t:'move',q:'Müdafiəsiz fiquru vur, tələyə düşmə!',fen:'k7/2p5/3r4/7n/8/8/8/3Q2K1 w - - 0 1',ok:['d1h5']}]}]},
+ {n:'Xüsusi gedişlər',ls:[
+  {id:'castle',n:'Rokirovka',th:[
+   {h:'Rokirovka',p:'**Rokirovka** — şah və topun birlikdə etdiyi gedişdir. Şah topa tərəf **2 xana** gedir, top isə şahın üstündən keçib onun yanında durur.',fen:'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1',arrows:[['e1','g1'],['e1','c1']]},
+   {h:'Nə vaxt olmaz?',p:'Rokirovka etmək **olmaz**, əgər: şah və ya top artıq gediş edib; aralarında fiqur var; şah şah altındadır; şahın keçdiyi və ya düşdüyü xana vurulur.'}],
+  tasks:[
+   {t:'move',q:'**Qısa** rokirovka et (şahı g1-ə apar)',fen:'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1',ok:['e1g1']},
+   {t:'move',q:'**Uzun** rokirovka et',fen:'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1',ok:['e1c1']},
+   {t:'move',q:'Mümkün olan rokirovkanı et',fen:'4k3/8/8/8/2b5/8/8/R3K2R w KQ - 0 1',ok:['e1c1']},
+   {t:'quiz',q:'Ağ indi qısa rokirovka edə bilərmi?',fen:'4k3/8/8/8/2b5/8/8/R3K2R w KQ - 0 1',hl:['f1'],opts:['Bəli','Xeyr — fil f1-i vurur'],a:1},
+   {t:'quiz',q:'Şah şah altında olanda rokirovka etmək olarmı?',opts:['Olar','Olmaz'],a:1}]},
+  {id:'enpassant',n:'Keçiddə vurma',th:[
+   {h:'Keçiddə vurma',p:'Rəqib piyadası ilk gedişində **2 xana** gedib sənin piyadanın **yanında** dayanırsa, onu elə vura bilərsən ki, sanki o 1 xana gedib. Bunu yalnız **dərhal**, növbəti gedişdə etmək olar.',fen:'4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1',arrows:[['e5','d6']]}],
+  tasks:[
+   {t:'move',q:'Qara piyada 2 xana getdi. Onu keçiddə vur!',fen:'4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1',pre:['d7d5'],ok:['e5d6']},
+   {t:'move',q:'Keçiddə vur!',fen:'4k3/5p2/8/6P1/8/8/8/4K3 b - - 0 1',pre:['f7f5'],ok:['g5f6']},
+   {t:'quiz',q:'Keçiddə vurmağı bir neçə gediş sonraya saxlamaq olarmı?',opts:['Olar','Olmaz — yalnız dərhal'],a:1}]},
+  {id:'promo',n:'Piyadanın çevrilməsi',th:[{h:'Piyada vəzir olur!',p:'Piyada son cərgəyə çatanda **istənilən fiqura** çevrilir: vəzirə, topa, filə və ya ata (şaha yox). Çox vaxt **vəzir** seçilir.',fen:'4k3/1P6/8/8/8/8/8/4K3 w - - 0 1',arrows:[['b7','b8']]}],
+  tasks:[
+   {t:'move',q:'Piyadanı **vəzirə** çevir',fen:'4k3/1P6/8/8/8/8/8/4K3 w - - 0 1',ok:['b7b8q']},
+   {t:'move',q:'Vurub vəzirə çevril və şah elan et',fen:'3r1k2/4P3/8/8/8/8/8/K7 w - - 0 1',ok:['e7d8q']},
+   {t:'move',q:'Piyadanı **ata** çevir — at şah elan edəcək!',fen:'8/4P1k1/8/8/8/8/8/K7 w - - 0 1',ok:['e7e8n']}]}]},
+ {n:'Şah və mat',ls:[
+  {id:'check',n:'Şah elan etmək',th:[{h:'Şah!',p:'Fiqur rəqib şahına hücum edəndə deyirik: **şah elan olundu**. Şah altında olan tərəf dərhal bundan qurtulmalıdır.',fen:'4k3/8/8/8/8/8/8/R3K3 w - - 0 1',arrows:[['a1','a8']]}],
+  tasks:[
+   {t:'move',q:'Qara şaha şah elan et',fen:'4k3/8/8/8/8/8/8/R3K3 w - - 0 1',goal:'check'},
+   {t:'move',q:'Vəzirlə şah elan et',fen:'6k1/8/8/8/8/8/8/3QK3 w - - 0 1',goal:'check'},
+   {t:'move',q:'Atla şah elan et',fen:'6k1/8/8/8/4N3/8/8/4K3 w - - 0 1',goal:'check'},
+   {t:'quiz',q:'Qara şah şah altındadır?',fen:'4k3/8/8/1B6/8/8/8/4K3 b - - 0 1',opts:['Bəli','Xeyr'],a:0}]},
+  {id:'check2',n:'2 gedişdə şah',th:[{h:'Yolu hazırla',p:'Bəzən şah elan etmək üçün fiquru əvvəlcə **uyğun xanaya** gətirmək lazımdır. Burada rəqib gözləyir: sən **iki gediş** edirsən.',fen:'4k3/3ppp2/8/8/8/8/8/5R2 w - - 0 1',arrows:[['f1','a1'],['a1','a8']]}],
+  tasks:[
+   {t:'check2',q:'2 gedişdə topla şah elan et',fen:'4k3/3ppp2/8/8/8/8/8/5R2 w - - 0 1'},
+   {t:'check2',q:'2 gedişdə fillə şah elan et',fen:'4k3/3ppp2/8/8/4B3/8/8/8 w - - 0 1'},
+   {t:'check2',q:'2 gedişdə atla şah elan et',fen:'4k3/3ppp2/8/8/8/8/1N6/8 w - - 0 1'}]},
+  {id:'escape',n:'Şahdan qurtulmaq',th:[{h:'3 yol',p:'Şahdan qurtulmağın 3 yolu var: **şahı qaçırmaq**, hücum edən fiquru **vurmaq** və ya araya fiqur qoyub **xətti bağlamaq**.'}],
+  tasks:[
+   {t:'move',q:'Şahı təhlükəsiz xanaya qaçır',fen:'k7/8/8/8/8/8/8/r3K3 w - - 0 1',goal:'king'},
+   {t:'move',q:'Şah elan edən fiquru **vur**',fen:'k7/8/8/4r3/8/3N4/8/4K3 w - - 0 1',goal:'capture'},
+   {t:'move',q:'Araya fiqur qoyub **bağla**',fen:'k7/8/8/8/8/5B2/8/r3K3 w - - 0 1',goal:'block'},
+   {t:'move',q:'Şahdan qurtul — ən yaxşı yolu seç',fen:'k7/8/8/8/8/8/3q4/3RK3 w - - 0 1',ok:['d1d2']}]},
+  {id:'mate',n:'Mat',th:[{h:'Mat!',p:'Şah elan olunub və **heç bir yolla** qurtulmaq mümkün deyilsə — bu **matdır**. Mat verən oyunu udur!',fen:'R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1',hl:['g8']}],
+  tasks:[
+   {t:'move',q:'1 gedişdə mat ver',fen:'6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1',goal:'mate'},
+   {t:'move',q:'1 gedişdə mat ver',fen:'7k/8/6K1/8/8/8/8/3Q4 w - - 0 1',goal:'mate'},
+   {t:'move',q:'İki topla mat ver',fen:'k7/6R1/8/8/8/8/8/4K2R w - - 0 1',goal:'mate'},
+   {t:'move',q:'Atla mat ver',fen:'6rk/6pp/8/6N1/8/8/8/4K3 w - - 0 1',goal:'mate'},
+   {t:'move',q:'Topla mat ver — şah kömək edir',fen:'7k/5K2/8/8/8/8/8/6R1 w - - 0 1',goal:'mate'}]},
+  {id:'stalemate',n:'Pat',th:[{h:'Pat — heç-heçə',p:'Şaha şah elan olunmayıb, amma tərəfin **heç bir gedişi yoxdur** — bu **patdır**. Pat heç-heçədir! Üstün olan tərəf pat etməməyə diqqət etməlidir.',fen:'k7/2Q5/1K6/8/8/8/8/8 b - - 0 1',hl:['a8']}],
+  tasks:[
+   {t:'quiz',q:'Qaraların gedişidir. Bu nədir?',fen:'k7/2Q5/1K6/8/8/8/8/8 b - - 0 1',opts:['Mat','Pat','Heç biri'],a:1},
+   {t:'quiz',q:'Qaraların gedişidir. Bu nədir?',fen:'k7/1Q6/1K6/8/8/8/8/8 b - - 0 1',opts:['Mat','Pat','Heç biri'],a:0},
+   {t:'quiz',q:'Qaraların gedişidir. Bu nədir?',fen:'k7/8/1K6/8/8/8/8/7Q b - - 0 1',opts:['Mat','Pat','Heç biri'],a:2},
+   {t:'move',q:'Mat ver, amma pat etmə!',fen:'k7/8/1K6/8/8/8/8/2Q5 w - - 0 1',goal:'mate'}]},
+  {id:'draw',n:'Heç-heçə',th:[{h:'Heç kim udmur',p:'Oyun heç-heçə bitir, əgər: **pat** olub; lövhədə mat vermək üçün **kifayət qədər fiqur qalmayıb** (məsələn, yalnız iki şah); eyni vəziyyət **3 dəfə təkrarlanıb**; **50 gediş** ərzində heç bir fiqur vurulmayıb və piyada getməyib; ya da oyunçular **razılaşıb**.'}],
+  tasks:[
+   {t:'quiz',q:'Lövhədə yalnız iki şah qalıb. Nəticə?',fen:'8/8/3k4/8/8/4K3/8/8 w - - 0 1',opts:['Ağlar udur','Heç-heçə','Oyun davam edir'],a:1},
+   {t:'quiz',q:'Eyni vəziyyət neçə dəfə təkrarlananda heç-heçə olur?',opts:['2','3','5'],a:1},
+   {t:'quiz',q:'Pat nədir?',opts:['Qələbə','Məğlubiyyət','Heç-heçə'],a:2}]}]},
+],exam:{n:'Pillə 1 imtahanı',count:12}},
+{id:'s2',n:'İlk qələbələr',sub:'Mat vermək, material',color:'#e0892b',icon:'N',mods:[
+ {n:'1 gedişdə mat',ls:[
+  {id:'m1rook',n:'Arxa cərgə matı',th:[{h:'Arxa cərgə',p:'Şah öz piyadalarının arxasında "gizlənəndə" çox vaxt **arxa cərgədə** mat alır: top və ya vəzir son cərgəyə çıxır və şahın qaçmağa yeri qalmır.',fen:'6k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1',arrows:[['d1','d8']]}],
+  tasks:[
+   {t:'move',q:'Mat ver',fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',goal:'mate'},
+   {t:'move',q:'Mat ver',fen:'1k6/ppp5/8/8/8/8/5PPP/4R1K1 w - - 0 1',goal:'mate'},
+   {t:'move',q:'Mat ver',fen:'6k1/5ppp/8/8/8/8/1q3PPP/2R3K1 w - - 0 1',goal:'mate'},
+   {t:'move',q:'Mat ver',fen:'6k1/5ppp/8/8/8/8/5PPP/Q5K1 w - - 0 1',goal:'mate'}]},
+  {id:'m1queen',n:'Vəzirlə mat',th:[{h:'Vəzir şahın yanında',p:'Vəzir rəqib şahının **yanına** gələndə və öz fiquru onu **müdafiə edəndə** çox vaxt matdır — şah vəziri vura bilmir.',fen:'6k1/5Q2/5K2/8/8/8/8/8 b - - 0 1',hl:['g8']}],
+  tasks:[
+   {t:'move',q:'Mat ver',fen:'7k/8/5K2/8/8/8/8/6Q1 w - - 0 1',goal:'mate'},
+   {t:'move',q:'Mat ver',fen:'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 1',goal:'mate'},
+   {t:'move',q:'Mat ver',fen:'3k4/8/3K4/8/8/8/8/7Q w - - 0 1',goal:'mate'},
+   {t:'move',q:'Mat ver',fen:'5rk1/5p1p/6pB/8/8/2Q5/5PPP/6K1 w - - 0 1',goal:'mate'}]},
+  {id:'m1minor',n:'At və fillə mat',th:[{h:'Kiçik fiqurlar da mat verir',p:'Şahın ətrafı öz fiqurları ilə tutulubsa, hətta **at** və ya **fil** də mat verə bilər. Bu, **boğulmuş mat** adlanır.',fen:'6rk/5Npp/8/8/8/8/8/6K1 b - - 0 1',hl:['h8']}],
+  tasks:[
+   {t:'move',q:'Atla mat ver',fen:'6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1',goal:'mate'},
+   {t:'move',q:'Fillə mat ver',fen:'6bk/7p/8/8/8/8/8/2B3K1 w - - 0 1',goal:'mate'},
+   {t:'move',q:'Mat ver',fen:'5rkr/5pnp/8/7N/8/8/8/6K1 w - - 0 1',goal:'mate'}]},
+  {id:'m1mix',n:'Mat tapmacaları',th:[{h:'Hər şahı yoxla',p:'Mat axtaranda əvvəl **bütün şahları** yoxla: hansı gedişdən sonra rəqib şahının qaçmağa yeri qalmır?'}],
+  tasks:[
+   {t:'move',q:'Mat ver',fen:'k7/2Q5/2K5/8/8/8/8/8 w - - 0 1',goal:'mate'},
+   {t:'move',q:'Mat ver',fen:'2rkr3/2p1p3/8/8/8/8/8/R3K2R w KQ - 0 1',goal:'mate'},
+   {t:'move',q:'Mat ver',fen:'6k1/6p1/6Kp/8/8/8/8/1R6 w - - 0 1',goal:'mate'},
+   {t:'move',q:'Mat ver',fen:'6k1/5ppp/4N3/8/8/8/5PPP/3Q2K1 w - - 0 1',goal:'mate'},
+   {t:'move',q:'Mat ver',fen:'7k/7p/8/8/8/8/1B6/6RK w - - 0 1',goal:'mate'}]}]},
+ {n:'2 gedişdə mat',ls:[
+  {id:'m2',n:'2 gedişdə mat',th:[{h:'Plan qur',p:'Bəzən mat dərhal yoxdur, amma **hazırlıq gedişi** edə bilərsən: rəqib nə etsə də, növbəti gedişdə mat qaçılmaz olur.'}],
+  tasks:[
+   {t:'mate',n:2,q:'2 gedişdə mat ver (pilləkən)',fen:'7k/8/8/8/8/8/R7/1R4K1 w - - 0 1'},
+   {t:'mate',n:2,q:'2 gedişdə mat ver',fen:'r5k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1'},
+   {t:'mate',n:2,q:'2 gedişdə mat ver',fen:'k7/8/3K4/8/8/8/8/1Q6 w - - 0 1'}]}]},
+ {n:'Kompüterə qarşı mat',ls:[
+  {id:'tworooks',n:'İki topla mat',th:[{h:'Pilləkən',p:'İki top növbə ilə şah elan edir və rəqib şahını **cərgə-cərgə** lövhənin kənarına sıxır — pilləkənlə enən kimi.',fen:'8/8/8/3k4/8/8/R7/1R4K1 w - - 0 1',arrows:[['a2','a5'],['b1','b6']]}],
+  tasks:[{t:'play',q:'Kompüterə qarşı iki topla mat ver (25 gediş ərzində)',fen:'8/8/8/3k4/8/8/8/R3K2R w - - 0 1',limit:25}]},
+  {id:'qmate',n:'Vəzir və şahla mat',th:[{h:'Sıx, amma pat etmə',p:'Vəzir rəqib şahının yerini **atın gedişi** qədər məsafədən daraldır. Şah kənara sıxılanda **öz şahını** yaxınlaşdır və mat ver. Pata diqqət!',fen:'8/8/8/4k3/8/8/8/3QK3 w - - 0 1'}],
+  tasks:[{t:'play',q:'Vəzir və şahla mat ver (30 gediş ərzində)',fen:'8/8/8/4k3/8/8/8/3QK3 w - - 0 1',limit:30}]},
+  {id:'rmate',n:'Top və şahla mat',th:[{h:'Qutu',p:'Top rəqib şahını bir "qutu"ya salır, sənin şahın isə ona yaxınlaşır. Şahlar üz-üzə gələndə top kənardan şah elan edir.',fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1'}],
+  tasks:[{t:'play',q:'Top və şahla mat ver (40 gediş ərzində)',fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',limit:40}]}]},
+ {n:'Material qazan',ls:[
+  {id:'hanging',n:'Müdafiəsiz fiqurlar',th:[{h:'Pulsuz fiqur',p:'Rəqib bəzən fiqurunu **müdafiəsiz** qoyur. Hər gedişdən əvvəl soruş: nəyi pulsuz vura bilərəm?'}],
+  tasks:[
+   {t:'move',q:'Pulsuz fiquru vur',fen:'r1bqk2r/pppp1ppp/2n2n2/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 1',ok:['f3e5']},
+   {t:'move',q:'Pulsuz fiquru vur',fen:'rnb1kbnr/pppp1ppp/8/4p1q1/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 1',ok:['c1g5']},
+   {t:'move',q:'Pulsuz fiquru vur',fen:'r2qkbnr/ppp2ppp/2np4/4p3/2B1P1b1/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 1',ok:['c4f7']},
+   {t:'move',q:'Hansını vurmaq olar?',fen:'4k3/8/2p5/1n1r4/8/2N5/8/4K3 w - - 0 1',ok:['c3d5']}]},
+  {id:'opening',n:'Açılışın 3 qaydası',th:[
+   {h:'Mərkəz',p:'1) **Mərkəzi tut** — piyadalarla e4, d4 xanalarını tut.',fen:START,arrows:[['e2','e4'],['d2','d4']]},
+   {h:'Fiqurları çıxar',p:'2) **Atları və filləri çıxar** — hər fiquru bir dəfə hərəkət etdir, vəziri tez çıxarma.',fen:'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1',arrows:[['g1','f3'],['f1','c4']]},
+   {h:'Şahı gizlət',p:'3) **Rokirovka et** — şahı təhlükəsiz yerə apar, topları birləşdir.'}],
+  tasks:[
+   {t:'move',q:'Yaxşı ilk gediş et: mərkəzi tut',fen:START,ok:['e2e4','d2d4']},
+   {t:'move',q:'Fiqur çıxar və e5 piyadasına hücum et',fen:'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1',ok:['g1f3']},
+   {t:'quiz',q:'Açılışda vəziri tez çıxarmaq yaxşıdırmı?',opts:['Bəli','Xeyr — rəqib onu qovaraq vaxt qazanır'],a:1},
+   {t:'move',q:'Şahı gizlət: rokirovka et',fen:'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1',ok:['e1g1']}]}]}
+],exam:{n:'Pillə 2 imtahanı',count:10}},
+{id:'s3',n:'Taktika',sub:'Çəngəl, bağlama, şiş',color:'#7a5cd6',icon:'B',mods:[
+ {n:'Taktik zərbələr',ls:[
+  {id:'fork',n:'Çəngəl',th:[{h:'Çəngəl',p:'**Çəngəl** — bir fiqur eyni anda **iki** rəqib fiquruna hücum edir. Rəqib ikisini birdən xilas edə bilmir. Atın çəngəli xüsusilə təhlükəlidir!',fen:'r3k3/2N5/8/8/8/8/8/4K3 b - - 0 1',arrows:[['c7','a8'],['c7','e8']]}],
+  tasks:[
+   {t:'win',q:'Atla çəngəl qur və material qazan',fen:'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1',min:4,moves:2,hint:'b5c7'},
+   {t:'win',q:'Vəzirlə çəngəl qur',fen:'7k/8/8/8/1n6/8/8/3QK3 w - - 0 1',min:3,moves:2,hint:'d1d4'},
+   {t:'win',q:'Piyada ilə çəngəl!',fen:'4k3/8/8/2n1n3/8/3P4/8/7K w - - 0 1',min:2,moves:2,hint:'d3d4'},
+   {t:'win',q:'Şah və vəzirə çəngəl',fen:'6k1/5p2/2q5/5N2/8/8/8/4K3 w - - 0 1',min:6,moves:2,hint:'f5e7'}]},
+  {id:'pin',n:'Bağlama',th:[{h:'Bağlama',p:'Fiqur yerindən tərpənə bilmir, çünki arxasında **şah** (və ya daha dəyərli fiqur) var. Bağlanmış fiqura **yenidən hücum et**!',fen:'4k3/8/2n5/1B6/8/8/8/4K3 w - - 0 1',arrows:[['b5','e8']]}],
+  tasks:[
+   {t:'win',q:'Bağlanmış ata hücum et və onu qazan',fen:'4k3/1p6/2n5/1B6/3P4/8/8/4K3 w - - 0 1',min:2,moves:2,hint:'d4d5'},
+   {t:'win',q:'Vəziri şaha bağla',fen:'6k1/8/6q1/8/8/8/7K/3R4 w - - 0 1',min:3,moves:2,hint:'d1g1'},
+   {t:'win',q:'Bağlanmış fiquru qazan',fen:'4k3/8/4n3/8/3P4/8/8/4RK2 w - - 0 1',min:2,moves:2,hint:'d4d5'}]},
+  {id:'skewer',n:'Şiş',th:[{h:'Şiş',p:'**Şiş** bağlamanın tərsidir: öndəki dəyərli fiqur (çox vaxt şah) qaçmalıdır və onun **arxasındakı** fiqur vurulur.',fen:'3q4/8/8/8/3k4/8/8/3RK3 b - - 0 1',arrows:[['d1','d8']]}],
+  tasks:[
+   {t:'win',q:'Şiş ilə vəziri qazan',fen:'3q4/8/8/8/3k4/8/8/R3K3 w Q - 0 1',min:5,moves:2,hint:'a1d1'},
+   {t:'win',q:'Fillə şiş qur',fen:'8/6r1/8/8/3k4/B7/8/4K3 w - - 0 1',min:3,moves:2,hint:'a3b2'}]}]}
+],exam:{n:'Pillə 3 imtahanı',count:8}},
+];
+
+</script>
+<script>
+{
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const today=(o=0)=>{const d=new Date(Date.now()+o*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayNum=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const pieceSVG=(x,cls='')=>`<svg class="pc ${C.isW(x)?'w':'b'} ${cls}" viewBox="0 0 45 45"><use href="#p${x.toUpperCase()}"/></svg>`;
+const STAR='<svg class="starp" viewBox="0 0 100 100"><use href="#star"/></svg>';
+const ICON={board:'R',setup:'K',rook:'R',bishop:'B',queen:'Q',king:'K',knight:'N',pawn:'P',capture:'N',values:'Q',castle:'R',enpassant:'P',promo:'Q',check:'B',escape:'K',mate:'Q',stalemate:'K',draw:'P',m1rook:'R',m1queen:'Q',m1minor:'N',m1mix:'B',m2:'Q',tworooks:'R',qmate:'Q',rmate:'R',hanging:'N',opening:'P',fork:'N',pin:'B',skewer:'R'};
+const PN={p:'piyada',n:'at',b:'fil',r:'top',q:'vəzir',k:'şah'};
+
+/* ---------- state ---------- */
+let S={theme:'classic',open:{},done:{},xp:0,streak:{last:'',n:0,best:0},daily:{d:'',n:0},goal:10,rev:{},exams:{},unl:{},sound:true,puz:'',bot:{w:0,l:0,d:0}};
+Object.assign(S,LS.get('sy-state',{}));
+const save=()=>LS.set('sy-state',S);
+const applyTheme=()=>{document.body.dataset.board=S.theme||'classic'};applyTheme();
+const LESSONS=[];function buildLessons(){LESSONS.length=0;COURSE.forEach(st=>(st.mods||[]).forEach(m=>(m.ls||[]).forEach(l=>{l.step=st;l.mod=m;l.th=l.th||[];l.tasks=l.tasks||[];LESSONS.push(l)})))}buildLessons();
+const lessonById=id=>LESSONS.find(l=>l.id===id);
+function addXP(n){S.xp+=n;const t=today();if(S.streak.last!==t){S.streak.n=S.streak.last===today(-1)?S.streak.n+1:1;S.streak.last=t;S.streak.best=Math.max(S.streak.best||0,S.streak.n)}save()}
+function solved(){const t=today();if(S.daily.d!==t)S.daily={d:t,n:0};S.daily.n++;save();if(S.daily.n===S.goal){toast('🎯 Gündəlik hədəf tamamlandı! +20 XP');addXP(20);sfx('win')}}
+const level=()=>{let l=1,need=60,x=S.xp;while(x>=need){x-=need;l++;need=Math.round(need*1.25)}return{l,x,need}};
+const totalStars=()=>Object.values(S.done).reduce((a,d)=>a+(d.stars||0),0);
+function stepUnlocked(st){if(isAdmin())return true;const i=COURSE.indexOf(st);if(i===0||S.unl[st.id])return true;const prev=COURSE[i-1];return!!S.exams[prev.id]||!LESSONS.some(l=>l.step===prev)}
+function lessonUnlocked(l){if(isAdmin())return true;if(!stepUnlocked(l.step))return false;const ls=LESSONS.filter(x=>x.step===l.step),i=ls.indexOf(l);return i===0||!!S.done[ls[i-1].id]}
+function nextLesson(){for(const st of COURSE){if((st.draft&&!isAdmin())||st.soon||!stepUnlocked(st)||!LESSONS.some(l=>l.step===st))continue;for(const l of LESSONS.filter(x=>x.step===st))if(!S.done[l.id])return l;if(!S.exams[st.id])return{exam:st}}return null}
+const INT=[1,3,7,14,30,90,180];
+function schedule(id,ok){const r=S.rev[id]||{b:-1};r.b=ok?Math.min(INT.length-1,r.b+1):Math.max(0,r.b-1);r.due=today(INT[r.b]);S.rev[id]=r;save()}
+const dueList=()=>Object.keys(S.rev).filter(id=>S.rev[id].due<=today()&&lessonById(id));
+
+/* ---------- sound ---------- */
+let AC=null;
+function sfx(k){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
+ const tone=(f,d,st=0,type='sine',v=.18)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t+st);g.gain.linearRampToValueAtTime(v,t+st+.01);g.gain.exponentialRampToValueAtTime(.001,t+st+d);o.connect(g).connect(AC.destination);o.start(t+st);o.stop(t+st+d+.05)};
+ if(k==='move')tone(420,.08,0,'triangle',.22);
+ else if(k==='cap'){tone(300,.1,0,'square',.08);tone(200,.12,.03,'triangle',.2)}
+ else if(k==='good'){tone(660,.12);tone(880,.18,.09)}
+ else if(k==='bad'){tone(260,.18,0,'sawtooth',.07);tone(200,.22,.1,'sawtooth',.06)}
+ else if(k==='win'){[523,659,784,1047].forEach((f,i)=>tone(f,.25,i*.1))}
+ else if(k==='tick')tone(900,.04,0,'square',.04)}catch(e){}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)}
+function confetti(n=70){const cols=['#2f9e6e','#f0a02b','#e2513f','#3a7bd5','#7a5cd6','#ffc531'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='cf-p';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%cols.length];document.body.appendChild(d);
+ const x=(Math.random()-.5)*200,dur=1800+Math.random()*1500;d.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${x}px,${innerHeight+40}px) rotate(${Math.random()*900}deg)`}],{duration:dur,delay:Math.random()*400,easing:'cubic-bezier(.2,.6,.4,1)',fill:'forwards'}).onfinish=()=>d.remove()}}
+function ov(h){$('ovBox').innerHTML=h;$('ov').classList.add('on')}
+const closeOv=()=>$('ov').classList.remove('on');
+$('ov').onclick=e=>{if(e.target.id==='ov')closeOv()};
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+
+/* ---------- board component ---------- */
+function Board(wrap,o={}){
+ wrap.innerHTML='<div class="board"></div><svg class="arrows" viewBox="0 0 8 8"></svg><div class="promo"><div></div></div>';
+ const bd=wrap.querySelector('.board'),arr=wrap.querySelector('.arrows'),pr=wrap.querySelector('.promo');
+ const B={pos:null,flip:false,hl:new Set(),marks:new Set(),stars:new Set(),last:null,hint:null,danger:new Set(),arrows:[],sel:-1,coords:o.coords!==false,movable:()=>false,getMoves:()=>[],onMove:null,onSquare:null,dots:[]};
+ const cells=[];for(let i=0;i<64;i++){const d=document.createElement('div');cells.push(d);bd.appendChild(d)}
+ const sqAt=i=>{const r=Math.floor(i/8),f=i%8;return B.flip?r*8+(7-f):(7-r)*8+f};
+ const idxOf=s=>{for(let i=0;i<64;i++)if(sqAt(i)===s)return i};
+ B.el=s=>cells[idxOf(s)];
+ B.render=()=>{const p=B.pos;const chk=p&&p.b.some(x=>x)&&C.inCheck(p)?p.b.indexOf(p.turn==='w'?'K':'k'):-1;
+  for(let i=0;i<64;i++){const s=sqAt(i),f=s&7,r=s>>3,d=cells[i],x=p?p.b[s]:'';
+   let cl='sq '+((f+r)%2?'l':'d');if(B.hl.has(s))cl+=' hl';if(B.last&&(B.last[0]===s||B.last[1]===s))cl+=' last';if(B.sel===s)cl+=' sel';if(B.marks.has(s))cl+=' mk';if(s===chk)cl+=' chk';if(B.hint===s)cl+=' hint';if(B.danger.has(s))cl+=' danger';
+   d.className=cl;d.dataset.s=s;let h='';
+   if(B.coords){const row=Math.floor(i/8),col=i%8;if(col===0)h+=`<span class="cr">${r+1}</span>`;if(row===7)h+=`<span class="cf">${'abcdefgh'[f]}</span>`}
+   if(x)h+=pieceSVG(x);else if(B.stars.has(s))h+=STAR;
+   const dt=B.dots.find(m=>m.to===s);if(dt)h+=`<span class="dot ${x||dt.fl==='ep'?'cap':''}"></span>`;
+   d.innerHTML=h}
+  arr.innerHTML=B.arrows.map(([a,b,c])=>{const P=s=>{const f=s&7,r=s>>3;return B.flip?[7-f+.5,r+.5]:[f+.5,7-r+.5]};const[x1,y1]=P(C.sqIdx(a)),[x2,y2]=P(C.sqIdx(b));const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,ex=x2-ux*.35,ey=y2-uy*.35,col=c||'rgba(240,140,20,.85)';
+   return`<line x1="${x1+ux*.25}" y1="${y1+uy*.25}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width=".17" stroke-linecap="round"/><polygon points="${x2},${y2} ${ex-uy*.25},${ey+ux*.25} ${ex+uy*.25},${ey-ux*.25}" fill="${col}"/>`}).join('')};
+ B.set=(p,keep)=>{B.pos=p;if(!keep){B.sel=-1;B.dots=[]}B.render()};
+ B.flash=(s,k)=>{const e=B.el(s);if(!e)return;e.classList.remove('badf','goodf');void e.offsetWidth;e.classList.add(k==='bad'?'badf':'goodf');setTimeout(()=>e.classList.remove('badf','goodf'),900)};
+ B.shake=()=>{wrap.classList.remove('shake');void wrap.offsetWidth;wrap.classList.add('shake')};
+ B.animate=(m,next)=>new Promise(res=>{const fe=B.el(m.from),te=B.el(m.to),pc=fe&&fe.querySelector('.pc');if(!pc){B.set(next);return res()}
+  const a=pc.getBoundingClientRect(),b=te.getBoundingClientRect();const cl=pc.cloneNode(true);cl.classList.add('fly');cl.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;document.body.appendChild(cl);pc.style.opacity=0;
+  const dx=b.left+(b.width-a.width)/2-a.left,dy=b.top+(b.height-a.height)/2-a.top;
+  cl.animate([{transform:'translate(0,0)'},{transform:`translate(${dx}px,${dy}px)`}],{duration:230,easing:'cubic-bezier(.3,.7,.4,1)',fill:'forwards'}).onfinish=()=>{cl.remove();B.last=[m.from,m.to];B.set(next);sfx(m.cap?'cap':'move');res()}});
+ function choose(from,to){const ms=B.getMoves(from).filter(m=>m.to===to);if(!ms.length)return false;
+  if(ms.length>1&&ms[0].promo){pr.querySelector('div').innerHTML=['Q','R','B','N'].map(t=>{const x=C.isW(ms[0].p)?t:t.toLowerCase();return`<button data-p="${x}">${pieceSVG(x)}</button>`}).join('');pr.classList.add('on');
+   pr.onclick=e=>{const b=e.target.closest('button');if(!b)return;pr.classList.remove('on');const m=ms.find(m=>m.promo===b.dataset.p);B.sel=-1;B.dots=[];B.onMove&&B.onMove(m)};return true}
+  B.sel=-1;B.dots=[];B.onMove&&B.onMove(ms[0]);return true}
+ let drag=null;
+ const sqFromPt=(x,y)=>{const e=document.elementFromPoint(x,y);const c=e&&e.closest&&e.closest('.sq');return c&&bd.contains(c)?+c.dataset.s:-1};
+ bd.addEventListener('pointerdown',e=>{const c=e.target.closest('.sq');if(!c||!B.pos)return;const s=+c.dataset.s;e.preventDefault();
+  if(B.sel>=0&&B.dots.some(m=>m.to===s)){choose(B.sel,s);return}
+  if(B.pos.b[s]&&B.movable(s)){B.sel=s;B.dots=B.getMoves(s);B.render();drag={s,x:e.clientX,y:e.clientY,g:null};return}
+  if(B.sel>=0){B.sel=-1;B.dots=[];B.render()}
+  if(B.onPaint)paint={last:s};B.onSquare&&B.onSquare(s)});
+ let paint=null;
+ addEventListener('pointerup',()=>{paint=null});
+ bd.addEventListener('pointermove',e=>{if(!paint||!B.onPaint)return;const s=sqFromPt(e.clientX,e.clientY);if(s>=0&&s!==paint.last){paint.last=s;B.onPaint(s)}});
+ addEventListener('pointermove',e=>{if(!drag)return;if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){const pc=B.el(drag.s).querySelector('.pc');if(!pc)return;const r=pc.getBoundingClientRect();drag.g=pc.cloneNode(true);drag.g.classList.add('drag');drag.g.style.width=r.width+'px';drag.g.style.height=r.height+'px';document.body.appendChild(drag.g);pc.style.opacity=.3}
+  if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px'}});
+ addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(!d.g)return;d.g.remove();const to=sqFromPt(e.clientX,e.clientY);const pc=B.el(d.s).querySelector('.pc');if(pc)pc.style.opacity=1;
+  if(to>=0&&to!==d.s&&B.dots.some(m=>m.to===to)){const p=B.pos,ms=B.getMoves(d.s).filter(m=>m.to===to);
+   if(ms.length===1){/* no fly for drag */B.sel=-1;B.dots=[];B.dragged=true;B.onMove&&B.onMove(ms[0]);B.dragged=false;return}choose(d.s,to)}});
+ return B}
+
+/* ---------- mini (static) board ---------- */
+function mini(el,th){const B=Board(el,{coords:true});if(th.fen){const p=C.parse(th.fen);B.hl=new Set((th.hl||[]).map(C.sqIdx));if(th.bad)B.danger=new Set((th.hl||[]).map(C.sqIdx)),B.hl=new Set();B.arrows=th.arrows||[];
+  if(th.dots){const s=C.sqIdx(th.dots);B.dots=C.pseudo({...p,turn:C.col(p.b[s])}).filter(m=>m.from===s)}B.pos=p;B.render()}return B}
+
+/* ---------- HOME ---------- */
+function paintHome(){
+ $('hStreak').textContent=S.streak.last===today()||S.streak.last===today(-1)?S.streak.n:0;$('hStars').textContent=totalStars();
+ const t=today(),n=S.daily.d===t?S.daily.n:0;$('gTxt').textContent=`${Math.min(n,S.goal)}/${S.goal}`;$('gBar').style.width=Math.min(100,n*100/S.goal)+'%';
+ const nl=nextLesson(),due=dueList().length;
+ let h='';
+ if(nl)h+=`<button class="qc big" id="cCont"><svg width="54" height="54" style="flex:none"><use href="#owl"/></svg><div><small>${Object.keys(S.done).length?'Davam et':'Başla'}</small><b style="font-size:18px;display:block">${esc(nl.exam?nl.exam.exam.n:nl.n)}</b><small>${esc(nl.exam?nl.exam.n:nl.step.n+' · '+nl.mod.n)}</small></div></button>`;
+ h+=`<button class="qc" id="cPuz"><span class="e">🧩</span><b>Günün tapmacası</b><small>${S.puz===t?'Bu gün həll etdin ✓':'+15 XP'}</small></button>`;
+ h+=`<button class="qc" id="cRev">${due?`<span class="bd">${due}</span>`:''}<span class="e">🔁</span><b>Təkrar</b><small>${due?due+' mövzu gözləyir':'Hamısı təkrarlanıb'}</small></button>`;
+ h+=`<button class="qc" id="cBot"><span class="e">🤖</span><b>Bota qarşı oyna</b><small>3 səviyyə</small></button>`;
+ h+=`<button class="qc" id="cTest"><span class="e">🎓</span><b>Səviyyəni yoxla</b><small>Artıq oynayırsan?</small></button>`;
+ $('hCards').innerHTML=h;
+ if(nl)$('cCont').onclick=()=>nl.exam?startExam(nl.exam):startLesson(nl);
+ $('cPuz').onclick=startPuzzle;$('cRev').onclick=startReview;$('cBot').onclick=()=>openPlay();$('cTest').onclick=placement;
+ /* map */
+ let m='';const cur=nl&&!nl.exam?nl.id:null;
+ const visible=COURSE.filter(st=>!st.draft||isAdmin());
+ visible.forEach((st,si)=>{const ls=LESSONS.filter(l=>l.step===st),dn=ls.filter(l=>S.done[l.id]).length,unl=stepUnlocked(st);
+  const open=S.open[st.id]!==undefined?S.open[st.id]:(nl&&!nl.exam?nl.step===st:nl&&nl.exam===st);
+  m+=`<button class="step ${open?'open':''} ${!unl?'lock':''}" data-step="${st.id}" style="background:${st.color||'#3a7bd5'}"><svg width="44" height="44" viewBox="0 0 45 45" style="flex:none"><use href="#p${st.icon||'P'}" style="--pf:#fff;--ps:rgba(0,0,0,.45);--pd:${st.color}"/></svg><div style="flex:1;min-width:0"><small>Pillə ${si+1}${st.draft?' · qaralama':''}</small><h2>${esc(st.n)}</h2><small>${esc(st.sub||'')}</small></div><div class="sp">${dn}/${ls.length}<br>${S.exams[st.id]?'🏆':unl?'':'🔒'}</div><span class="chev">⌄</span></button>`;
+  m+=`<div class="stepc ${open?'open':''}">`;
+  if(!unl)m+=`<div class="unl"><button class="btn sec" data-unl="${st.id}">🎓 İmtahanla keç</button></div>`;
+  let k=0;
+  (st.mods||[]).forEach(md=>{m+=`<div class="modn">${esc(md.n)}</div><div class="path">`;
+   (md.ls||[]).forEach(l=>{const off=[0,60,85,60,0,-60,-85,-60][k++%8],d=S.done[l.id],u=lessonUnlocked(l);const pi=l.icon||ICON[l.id]||st.icon||'P';
+    m+=`<button class="node ${u?'':'lock'} ${l.id===cur?'cur':''}" data-l="${l.id}" style="transform:translateX(${off}px);--col:${st.color}"><span class="c"><svg viewBox="0 0 45 45"><use href="#p${pi}" style="--pf:#fff;--ps:rgba(0,0,0,.45);--pd:${st.color}"/></svg></span><span class="st">${d?'<b>'+'★'.repeat(d.stars)+'</b>'+'★'.repeat(3-d.stars):''}</span><span class="t">${esc(l.n)}</span></button>`});
+   m+='</div>'});
+  if(st.exam&&ls.length)m+=`<div class="path"><button class="node exam ${unl&&ls.every(l=>S.done[l.id])?'':'lock'}" data-e="${st.id}" style="--col:#f0a02b"><span class="c" style="font-size:38px">${S.exams[st.id]?'🏆':'🎓'}</span><span class="st"></span><span class="t">${esc(st.exam.n)}</span></button></div>`;
+  m+='</div><div class="sgap"></div>';
+ });
+ m+=`<div class="soonbox">🔒 Yeni pillələr hazırlanır — tezliklə!</div>`;
+ $('map').innerHTML=m;
+}
+$('map').onclick=e=>{const sb=e.target.closest('[data-step]');if(sb){const id=sb.dataset.step,op=!sb.classList.contains('open');S.open[id]=op;save();sb.classList.toggle('open',op);sb.nextElementSibling.classList.toggle('open',op);if(op)setTimeout(()=>sb.scrollIntoView({behavior:'smooth',block:'start'}),50);return}
+ const b=e.target.closest('[data-l],[data-e],[data-unl]');if(!b)return;
+ if(b.dataset.l){const l=lessonById(b.dataset.l);if(!lessonUnlocked(l)){toast(stepUnlocked(l.step)?'🔒 Əvvəlcə əvvəlki dərsi bitir':'🔒 Bu pillə hələ bağlıdır');return}startLesson(l)}
+ else if(b.dataset.e){const st=COURSE.find(s=>s.id===b.dataset.e);if(b.classList.contains('lock')){toast('🔒 İmtahan üçün pillənin bütün dərslərini bitir');return}startExam(st)}
+ else{const i=COURSE.findIndex(s=>s.id===b.dataset.unl);const prev=COURSE[i-1];if(!prev)return;ov(`<h2>🎓 ${esc(COURSE[i].n)}</h2><p>Bu pilləni açmaq üçün "${esc(prev.n)}" pilləsinin imtahanını keç (80% düzgün cavab).</p><button class="btn" id="ox">İmtahana başla</button><button class="btn sec" id="oc">Bağla</button>`);$('ox').onclick=()=>{closeOv();startExam(prev,true)};$('oc').onclick=closeOv}};
+$('hProf').onclick=openProfile;
+
+function placement(){ov(`<h2>🎓 Səviyyəni yoxla</h2><p>Artıq şahmat oynayırsan? Pillənin imtahanını keç və növbəti pillə açılsın.</p>${COURSE.filter(s=>!s.draft&&s.exam&&LESSONS.some(l=>l.step===s)).map(s=>`<button class="btn sec" data-x="${s.id}" style="margin-top:10px">${esc(s.exam.n)}${S.exams[s.id]?' ✓':''}</button>`).join('')}<button class="btn" id="oc" style="margin-top:14px">Bağla</button>`);
+ $('oc').onclick=closeOv;$('ovBox').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{closeOv();startExam(COURSE.find(s=>s.id===b.dataset.x),true)})}
+
+/* ---------- SESSION (lesson / exam / review / puzzle) ---------- */
+let SES=null;
+function startLesson(l){startSession({kind:'lesson',lesson:l,theory:l.th||[],tasks:l.tasks.map(t=>({t,l}))})}
+function sample(arr,n){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
+const examable=t=>!['drill','play'].includes(t.t);
+function startExam(st,place){const pool=[];LESSONS.filter(l=>l.step===st).forEach(l=>l.tasks.filter(examable).forEach(t=>pool.push({t,l})));
+ startSession({kind:'exam',step:st,place,theory:[{h:st.exam.n,p:`**${st.exam.count}** tapşırıq. Hər birinə **bir cəhd** var. Keçmək üçün ən azı **80%** düzgün cavab lazımdır. Uğurlar!`}],tasks:sample(pool,st.exam.count)})}
+function startReview(){const due=dueList();if(!due.length){toast(Object.keys(S.done).length?'✓ Bu gün təkrar ediləsi mövzu yoxdur':'Əvvəlcə bir neçə dərs keç');return}
+ startSession({kind:'review',theory:[],tasks:sample(due,8).map(id=>{const l=lessonById(id);const ts=l.tasks.filter(examable);return{t:ts[Math.random()*ts.length|0],l}})})}
+function puzzlePool(){const a=[];LESSONS.forEach(l=>l.tasks.forEach(t=>{if((t.t==='move'&&t.goal==='mate')||t.t==='mate'||t.t==='win')a.push({t,l})}));return a}
+function startPuzzle(){const R=REMOTE.daily&&REMOTE.daily[today()];if(R&&R.t){startSession({kind:'puzzle',theory:[],tasks:[{t:R,l:{id:'daily',n:'Günün tapmacası'}}]});return}const P=puzzlePool();const x=P[(dayNum()*7)%P.length];startSession({kind:'puzzle',theory:[],tasks:[x]})}
+
+function startSession(o){SES={...o,ti:-1,thi:0,mist:0,ok:0,res:[],run:0};show('lesson');
+ if(SES.theory.length)showTheory();else nextTask()}
+$('lClose').onclick=()=>{if(SES&&SES.kind==='preview'){SES=null;return adminBack()}if(!SES)return home();ov('<h2>Çıxmaq istəyirsən?</h2><p>Bu dərsdəki irəliləyişin itəcək.</p><button class="btn" id="oc">Davam et</button><button class="btn sec" id="ox">Çıx</button>');$('oc').onclick=closeOv;$('ox').onclick=()=>{closeOv();SES=null;home()}};
+function setProg(){const tot=SES.theory.length+SES.tasks.length,cur=(SES.ti<0?SES.thi:SES.theory.length+SES.ti);$('lProg').style.width=(cur*100/tot)+'%';$('lCount').textContent=SES.ti<0?'📖':`${SES.ti+1}/${SES.tasks.length}`;if(SES.ti>=0&&isAdmin()){const it=SES.tasks[SES.ti];const k=it.l&&it.l.tasks?it.l.tasks.indexOf(it.t)+1:0;$('lCount').textContent+=` · ${it.l.n||''} #${k}`}}
+function showTheory(){const th=SES.theory[SES.thi];setProg();
+ $('lBody').innerHTML=`<div class="owl"><svg><use href="#owl"/></svg><div class="say">${SES.thi===0?(SES.kind==='lesson'?'Gəl öyrənək! 📚':'Hazırsan?'):'Davam edək…'}</div></div><div class="thc"><h3>${esc(th.h)}</h3><p>${md(th.p)}</p>${th.fen?'<div class="mini" id="thB"></div>':''}</div><div class="under">${SES.thi>0?'<button class="btn sec" id="thP" style="flex:0 0 90px">←</button>':''}<button class="btn" id="thN">${SES.thi<SES.theory.length-1?'Davam':'Başla!'}</button></div>`;
+ if(th.fen)mini($('thB'),th);
+ $('thN').onclick=()=>{SES.thi++;if(SES.thi<SES.theory.length)showTheory();else nextTask()};
+ const p=$('thP');if(p)p.onclick=()=>{SES.thi--;showTheory()}}
+function nextTask(){SES.ti++;if(SES.ti>=SES.tasks.length)return finish();setProg();runTask(SES.tasks[SES.ti])}
+
+/* ---- task runner ---- */
+let B=null,CUR=null;
+const strict=()=>SES&&(SES.kind==='exam'||SES.kind==='review');
+function taskShell(t,withBoard=true){
+ $('lBody').innerHTML=`<div class="owl"><svg><use href="#owl"/></svg><div class="say" id="say"></div></div>${withBoard?'<div class="bwrap" id="tb"></div>':''}<div id="tx"></div><div class="tools" id="tools"><button id="tHint">💡 Kömək</button><button id="tRe">↺ Yenidən</button></div>`;
+ if(strict())$('tHint').hidden=true;
+ if(withBoard){B=Board($('tb'),{coords:true})}}
+function say(h,cls=''){const s=$('say');if(!s)return;s.className='say '+cls;s.innerHTML=h}
+function runTask(item){const t=item.t;const run=++SES.run;CUR={t,item,run,mist:0,failed:false};
+ const alive=()=>SES&&SES.run===run;
+ const ctx={alive,
+  good(msg){if(!alive())return;sfx('good');say(msg||['Əla! 🎉','Afərin! ⭐','Super! 👏','Düzdür! ✅'][Math.random()*4|0],'ok');CUR.done=true;solved();
+   SES.res.push({item,ok:!CUR.failed&&CUR.mist===0});setTimeout(()=>{if(alive())nextTask()},strict()?900:1100)},
+  bad(msg){if(!alive())return false;sfx('bad');CUR.mist++;SES.mist++;say(msg||'Belə deyil, yenidən cəhd et 🤔','no');B&&B.shake();
+   if(strict()){CUR.failed=true;SES.res.push({item,ok:false});setTimeout(()=>{if(alive())nextTask()},1500);return true}return false}};
+ CUR.ctx=ctx;
+ const H={check2:tCheck2,find:tFind,mark:tMark,drill:tDrill,quiz:tQuiz,stars:tStars,move:tMove,mate:tMate,win:tWin,play:tPlay}[t.t];
+ H(t,ctx)}
+
+function tFind(t,ctx){taskShell(t);const p=C.parse(t.fen||'8/8/8/8/8/8/8/8 w - - 0 1');let i=0;B.set(p);
+ const upd=()=>say(`${md(t.q)}<span class="big">${t.seq[i]}</span>`);upd();
+ B.onSquare=s=>{if(!ctx.alive()||CUR.done)return;if(C.sqName(s)===t.seq[i]){B.flash(s,'good');sfx('move');i++;if(i>=t.seq.length)ctx.good();else upd()}else{B.flash(s,'bad');if(!ctx.bad(`Bu ${C.sqName(s)}-dir. <span class="big">${t.seq[i]}</span> tap`))0}};
+ $('tHint').onclick=()=>{B.hint=C.sqIdx(t.seq[i]);B.render();CUR.mist++;SES.mist++};$('tRe').onclick=()=>runTask(CUR.item)}
+function tMark(t,ctx){taskShell(t);const p=C.parse(t.fen||'8/8/8/8/8/8/8/8 w - - 0 1');B.set(p);const need=new Set(t.set.map(C.sqIdx));
+ const upd=()=>say(`${md(t.q)} <small style="color:var(--mute)">(${B.marks.size}/${need.size})</small>${need.size>3&&!B.marks.size?'<br><small style="color:var(--mute)">👆 Barmağını xanaların üzərində sürüşdür — birdən işarələnir</small>':''}`);upd();
+ const mk=s=>{if(B.marks.has(s))return;B.marks.add(s);B.render();sfx('move');upd();if(B.marks.size===need.size)ctx.good()};
+ B.onSquare=s=>{if(!ctx.alive()||CUR.done)return;if(need.has(s))mk(s);else{B.flash(s,'bad');ctx.bad(`${C.sqName(s)} buraya aid deyil. ${md(t.q)}`)}};
+ B.onPaint=s=>{if(!ctx.alive()||CUR.done)return;if(need.has(s))mk(s)};
+ $('tHint').onclick=()=>{const s=[...need].find(x=>!B.marks.has(x));B.hint=s;B.render();CUR.mist++;SES.mist++};$('tRe').onclick=()=>runTask(CUR.item)}
+function tDrill(t,ctx){taskShell(t);B.set(C.parse('8/8/8/8/8/8/8/8 w - - 0 1'));B.coords=true;B.render();$('tHint').hidden=true;
+ say(md(t.q));$('tx').innerHTML='<div style="height:12px"></div><button class="btn acc" id="dGo">▶ Start</button>';
+ $('dGo').onclick=()=>{$('tx').innerHTML='<div class="timer" style="margin-top:12px"><i id="dT"></i></div>';let left=t.time*1000,got=0,tgt=-1,end=Date.now()+left,over=false;
+  const pick=()=>{let s;do s=Math.random()*64|0;while(s===tgt);tgt=s;say(`Tap: <span class="big">${C.sqName(s)}</span> <small>${got}/${t.n}</small>`)};pick();
+  const iv=setInterval(()=>{if(!ctx.alive()){clearInterval(iv);return}const l=end-Date.now();$('dT').style.width=Math.max(0,l*100/(t.time*1000))+'%';
+   if(l<=0){clearInterval(iv);over=true;sfx('bad');say(`Vaxt bitdi! ${got}/${t.n} tapdın. Yenidən cəhd et 💪`,'no');CUR.mist++;SES.mist++;$('tx').innerHTML='<div style="height:12px"></div><button class="btn acc" id="dGo2">↺ Yenidən</button>';$('dGo2').onclick=()=>runTask(CUR.item)}},100);
+  B.onSquare=s=>{if(over||CUR.done)return;if(s===tgt){B.flash(s,'good');sfx('tick');got++;if(got>=t.n){clearInterval(iv);ctx.good(`Əla! ${((Date.now()-(end-t.time*1000))/1000).toFixed(1)} saniyə ⚡`)}else pick()}else{B.flash(s,'bad');sfx('bad');end-=3000;CUR.mist++;SES.mist++}}};
+ $('tRe').onclick=()=>runTask(CUR.item)}
+function tQuiz(t,ctx){taskShell(t,!!t.fen);if(t.fen){const p=C.parse(t.fen);B.hl=new Set((t.hl||[]).map(C.sqIdx));B.set(p)}
+ say(md(t.q));$('tools').hidden=true;
+ $('tx').innerHTML=`<div class="opts">${t.opts.map((o,i)=>`<button data-i="${i}">${md(o)}</button>`).join('')}</div>`;
+ $('tx').querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||CUR.done)return;const i=+b.dataset.i;
+  if(i===t.a){b.classList.add('ok');ctx.good()}else{b.classList.add('no');b.disabled=true;if(ctx.bad())$('tx').querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===t.a)x.classList.add('ok')})}}}
+function tStars(t,ctx){taskShell(t);let p=C.parse(t.fen);p.turn='w';const tg=new Set(t.stars?t.stars.map(C.sqIdx):p.b.map((x,i)=>x&&!C.isW(x)?i:-1).filter(i=>i>=0));
+ if(t.stars)B.stars=new Set(tg);let n=0;const onlyP=t.only?p.b[C.sqIdx(t.only)]:null;
+ const upd=()=>say(`${md(t.q)} <small style="color:var(--mute)">· gediş: ${n} · ən az: ${t.par}</small>`);upd();
+ B.movable=s=>!CUR.done&&C.isW(B.pos.b[s])&&(!onlyP||B.pos.b[s]===onlyP);
+ B.getMoves=s=>C.pseudo({...B.pos,turn:'w',castle:''}).filter(m=>m.from===s&&(!m.promo||m.promo==='Q'));
+ B.onMove=async m=>{const q=C.make({...B.pos,turn:'w'},m);q.turn='w';n++;if(B.dragged){B.last=[m.from,m.to];B.set(q);sfx(m.cap?'cap':'move')}else await B.animate(m,q);
+  if(tg.has(m.to)){tg.delete(m.to);B.stars.delete(m.to);B.render();B.flash(m.to,'good');sfx('good')}upd();
+  if(!tg.size){if(n>t.par){CUR.mist++;SES.mist++;ctx.good(`Bacardın! Amma ${t.par} gedişdə də olardı 😉`)}else ctx.good()}};
+ B.set(p);
+ $('tHint').onclick=()=>{toast('Ən az '+t.par+' gediş lazımdır. Əvvəl ən uzaq ulduzu düşün!')};$('tRe').onclick=()=>runTask(CUR.item)}
+
+function tCheck2(t,ctx){taskShell(t);let p=C.parse(t.fen);p.turn='w';let n=0;
+ const upd=()=>say(`${md(t.q)} <small style="color:var(--mute)">· gediş: ${n}/2 · rəqib gözləyir</small>`);upd();
+ B.movable=s=>!CUR.done&&!B.busy&&C.isW(B.pos.b[s]);B.getMoves=s=>C.pseudo({...B.pos,turn:'w',castle:''}).filter(m=>m.from===s&&(!m.promo||m.promo==='Q'));
+ B.onMove=async m=>{B.busy=true;const q=C.make({...B.pos,turn:'w'},m);q.turn='b';const chk=C.inCheck(q);q.turn='w';n++;if(B.dragged){B.last=[m.from,m.to];B.set(q);sfx('move')}else await B.animate(m,q);
+  if(chk){const v={...q,turn:'b'};B.pos=v;B.render();return ctx.good('Şah! 👊')}
+  if(n>=2){if(ctx.bad('2 gedişdə şah alınmadı. Yenidən!'))return;await sleep(1100);if(!ctx.alive())return;n=0;B.last=null;B.set(p);B.busy=false;upd();return}B.busy=false;upd()};
+ B.set(p);$('tHint').onclick=()=>{const m=check2Path(p);if(m){B.hint=m.from;B.render();CUR.mist++;SES.mist++}};$('tRe').onclick=()=>runTask(CUR.item)}
+function check2Path(p){for(const m of C.pseudo({...p,turn:'w',castle:''})){const q=C.make({...p,turn:'w'},m);q.turn='w';for(const m2 of C.pseudo({...q,castle:''})){const r=C.make(q,m2);r.turn='b';if(C.inCheck(r))return m}}return null}
+function userColor(p){return p.turn}
+async function playPre(t,p){for(const u of t.pre||[]){await sleep(700);const m=C.find(p,u);const q=C.make(p,m);await B.animate(m,q);p=q}return p}
+const OKM=(t,m)=>(t.ok||[]).some(u=>u===C.uci(m)||(u.length===4&&C.uci(m).slice(0,4)===u&&!m.promo));
+function goalCheck(t,p,m,q){if(t.ok)return OKM(t,m)?'':'wrong';
+ const g=t.goal;if(g==='mate')return C.status(q)==='mate'?'':C.status(q)==='stalemate'?'pat':'nomate';
+ if(g==='check')return C.inCheck(q)?'':'nocheck';if(g==='safe'){const w={...q,turn:'w'};return safeW(w)?'':'unsafe'}if(g==='capture')return m.cap?'':'nocap';if(g==='king')return m.p.toLowerCase()==='k'?'':'noking';if(g==='block')return!m.cap&&m.p.toLowerCase()!=='k'?'':'noblock';return''}
+const ERR={wrong:'Bu gediş düz deyil. Yenidən fikirləş 🤔',pat:'Ah, bu <b>pat</b> oldu — heç-heçə! Mat lazımdır.',nomate:'Bu mat deyil — rəqib şahı qurtula bilir.',nocheck:'Bu gediş şah elan etmir.',nocap:'Fiquru vurmaq lazımdır.',noking:'Şahı hərəkət etdir.',noblock:'Araya fiqur qoy.',unsafe:'Fiqurun hələ də təhlükədədir! Hücum olunan fiqurlara bax.'};
+const VV={p:1,n:3,b:3,r:5,q:9,k:0};
+function safeW(q){const caps=C.pseudo({...q,turn:'b',castle:''});for(let s=0;s<64;s++){const x=q.b[s];if(!x||!C.isW(x)||x==='K')continue;const at=caps.filter(m=>m.to===s);if(!at.length)continue;const mn=Math.min(...at.map(m=>VV[m.p.toLowerCase()]));if(!C.attacked(q,s,'w')||mn<VV[x.toLowerCase()])return false}return true}
+function threats(q){const caps=C.pseudo({...q,turn:'b',castle:''});return caps.filter(m=>m.cap&&C.isW(m.cap)&&m.cap!=='K')}
+function wireMoves(p0){B.movable=s=>!CUR.done&&!B.busy&&B.pos.b[s]&&C.col(B.pos.b[s])===B.pos.turn;B.getMoves=s=>C.moves(B.pos).filter(m=>m.from===s)}
+async function applyUser(m){const q=C.make(B.pos,m);if(B.dragged){B.last=[m.from,m.to];B.set(q);sfx(m.cap?'cap':'move')}else await B.animate(m,q);return q}
+function tMove(t,ctx){taskShell(t);let p=C.parse(t.fen);B.flip=false;if(t.goal==='safe')B.arrows=threats(p).map(m=>[C.sqName(m.from),C.sqName(m.to),'rgba(226,81,63,.8)']);B.set(p);say(md(t.q));wireMoves();B.busy=true;
+ playPre(t,p).then(q=>{if(!ctx.alive())return;p=q;B.flip=p.turn==='b';B.set(p);B.busy=false;
+  B.onMove=async m=>{if(CUR.done)return;B.busy=true;const q=await applyUser(m);const e=goalCheck(t,p,m,q);
+   if(!e){B.arrows=[];B.render();ctx.good()}else{if(ctx.bad(ERR[e]))return;await sleep(900);if(!ctx.alive())return;B.last=null;B.set(p);B.busy=false}}});
+ $('tHint').onclick=()=>{const p=B.pos;let m=t.ok?C.find(p,t.ok[0]):null;if(!m){const ms=C.moves(p).filter(m=>!goalCheck(t,p,m,C.make(p,m)));m=ms[0]}if(m){B.hint=m.from;B.render();CUR.mist++;SES.mist++;say(md(t.q)+' <small>💡 '+PN[m.p.toLowerCase()]+' ilə</small>')}};
+ $('tRe').onclick=()=>runTask(CUR.item)}
+function matVal(p){const V={p:1,n:3,b:3,r:5,q:9,k:0};let s=0;for(const x of p.b)if(x)s+=(C.isW(x)?1:-1)*V[x.toLowerCase()];return s}
+function qsMat(p,d=4){const st=(p.turn==='w'?1:-1)*matVal(p);if(d<=0)return st;let best=st;for(const m of C.moves(p).filter(m=>m.cap)){const v=-qsMat(C.make(p,m),d-1);if(v>best)best=v}return best}
+function aiReply(p,depth){return new Promise(r=>setTimeout(()=>r(C.best(p,depth)),30))}
+function seqTask(t,ctx,{maxUser,check,fail}){taskShell(t);const p0=C.parse(t.fen),side=p0.turn;B.flip=side==='b';B.set(p0);say(md(t.q));wireMoves();let used=0;
+ B.onMove=async m=>{if(CUR.done)return;B.busy=true;const p=B.pos;const q=await applyUser(m);used++;
+  const r=check(q,used,m);if(r==='ok')return ctx.good(r.msg);
+  if(typeof r==='object'&&r.ok)return ctx.good(r.msg);
+  if(used>=maxUser||C.status(q)==='stalemate'||(typeof r==='object'&&r.fail)){const msg=C.status(q)==='stalemate'?'Pat oldu — heç-heçə! Yenidən cəhd et.':(r&&r.fail)||fail;if(ctx.bad(msg))return;await sleep(1300);if(!ctx.alive())return;B.last=null;used=0;B.set(p0);B.busy=false;say(md(t.q));return}
+  await sleep(350);const rep=await aiReply(q,t.t==='play'?2:3);if(!ctx.alive())return;if(!rep){B.busy=false;return}const q2=C.make(q,rep);await B.animate(rep,q2);B.busy=false;if(t.t==='play')say(md(t.q)+` <small style="color:var(--mute)">· ${used}/${maxUser}</small>`)};
+ $('tRe').onclick=()=>runTask(CUR.item);return p0}
+function tMate(t,ctx){const p0=seqTask(t,ctx,{maxUser:t.n,check:q=>C.status(q)==='mate'?'ok':'',fail:`${t.n} gedişdə mat alınmadı. Yenidən!`});
+ $('tHint').onclick=()=>{const mm=findMate(B.pos,t.n);if(mm){B.hint=mm.from;B.render();CUR.mist++;SES.mist++}}}
+function findMate(p,n){for(const m of C.moves(p)){const q=C.make(p,m),s=C.status(q);if(s==='mate')return m;if(n>1&&s!=='stalemate'){const rs=C.moves(q);if(rs.length&&rs.every(r=>findMate(C.make(q,r),n-1)))return m}}return null}
+function tWin(t,ctx){const p0=C.parse(t.fen),m0=matVal(p0);seqTask(t,ctx,{maxUser:t.moves,check:q=>{if(C.status(q)==='mate')return'ok';const g=-qsMat(q)-m0;return g>=t.min?{ok:1,msg:`Əla! +${g} xal material qazandın 💰`}:''},fail:'Material qazanılmadı. Taktik zərbəni tap!'});
+ $('tHint').onclick=()=>{const m=used0()?null:C.find(B.pos,t.hint);if(m){B.hint=m.from;B.arrows=[];B.render();CUR.mist++;SES.mist++}else toast('İpucu yalnız ilk gediş üçündür')};
+ function used0(){return C.fen(B.pos)!==C.fen(p0)}}
+function tPlay(t,ctx){seqTask(t,ctx,{maxUser:t.limit,check:(q)=>{const s=C.status(q);if(s==='mate')return{ok:1,msg:'MAT! Sən qalib gəldin! 🏆'};
+  const wk=q.b.some(x=>x==='Q'||x==='R');if(!wk)return{fail:'Fiqurunu itirdin — artıq mat vermək olmur. Yenidən!'};return''},fail:'Gediş limiti bitdi. Yenidən cəhd et!'});
+ say(md(t.q)+` <small style="color:var(--mute)">· 0/${t.limit}</small>`);
+ $('tHint').onclick=()=>{const m=C.best(B.pos,3);if(m){B.hint=m.from;B.arrows=[[C.sqName(m.from),C.sqName(m.to)]];B.render();CUR.mist++;SES.mist++;setTimeout(()=>{B.arrows=[];B.render()},1800)}}}
+
+/* ---- finish ---- */
+function finish(){const s=SES;SES=null;let h='';if(s.kind==='preview')return finishFree(s);
+ if(s.kind==='lesson'){const l=s.lesson,st=s.mist===0?3:s.mist<=2?2:1,prev=S.done[l.id];const first=!prev;const xp=(first?10:3)+st*5;
+  S.done[l.id]={stars:Math.max(st,prev?prev.stars:0)};schedule(l.id,s.mist===0);addXP(xp);
+  h=`<svg width="110" height="110"><use href="#owl"/></svg><h1>${st===3?'Mükəmməl!':st===2?'Çox yaxşı!':'Bacardın!'}</h1><p style="color:var(--mute);font-weight:700">"${esc(l.n)}" dərsi tamamlandı</p>
+   <div class="stars">${[0,1,2].map(i=>`<svg class="${i<st?'':'off'}" style="animation-delay:${.2+i*.25}s"><use href="#star"/></svg>`).join('')}</div>
+   <div class="xpb">⚡ +${xp} XP</div>${s.mist?`<p style="color:var(--mute);margin-top:-12px">Səhvlər: ${s.mist}. 3 ulduz üçün səhvsiz keç!</p>`:''}`;
+  const nl=nextLesson();h+=nl?`<button class="btn" id="rNext">${nl.exam?'İmtahana keç':'Növbəti dərs'} →</button>`:'';h+=`<button class="btn sec" id="rHome">Xəritə</button>`;
+  show('result');$('rBody').innerHTML=h;sfx('win');if(st>=2)confetti(st===3?110:50);
+  if(nl)$('rNext').onclick=()=>nl.exam?startExam(nl.exam):startLesson(nl);$('rHome').onclick=home;return}
+ if(s.kind==='exam'){const ok=s.res.filter(r=>r.ok).length,pct=Math.round(ok*100/s.tasks.length),pass=pct>=80;
+  if(pass){S.exams[s.step.id]=true;const i=COURSE.indexOf(s.step);if(COURSE[i+1])S.unl[COURSE[i+1].id]=true;
+   if(s.place)LESSONS.filter(l=>l.step===s.step).forEach(l=>{if(!S.done[l.id]){S.done[l.id]={stars:1};schedule(l.id,true)}});addXP(50)}else addXP(10);save();
+  h=`<div style="font-size:84px">${pass?'🏆':'📚'}</div><h1>${pass?'İmtahan keçildi!':'Bu dəfə alınmadı'}</h1><p style="font-size:44px;font-weight:900;margin:10px 0;color:${pass?'var(--good)':'var(--bad)'}">${pct}%</p><p style="color:var(--mute);font-weight:700">${ok} / ${s.tasks.length} düzgün${pass?' · növbəti pillə açıldı!':' · keçmək üçün 80% lazımdır'}</p><div class="xpb">⚡ +${pass?50:10} XP</div>`;
+  h+=pass?'':`<button class="btn" id="rAgain">Yenidən cəhd et</button>`;h+=`<button class="btn sec" id="rHome">Xəritə</button>`;
+  show('result');$('rBody').innerHTML=h;if(pass){sfx('win');confetti(140)}else sfx('bad');
+  const a=$('rAgain');if(a)a.onclick=()=>startExam(s.step,s.place);$('rHome').onclick=home;return}
+ if(s.kind==='review'){const per={};s.res.forEach(r=>{per[r.item.l.id]=(per[r.item.l.id]??true)&&r.ok});Object.entries(per).forEach(([id,ok])=>schedule(id,ok));const ok=s.res.filter(r=>r.ok).length;addXP(ok*3);
+  h=`<div style="font-size:80px">🔁</div><h1>Təkrar bitdi</h1><p style="font-size:40px;font-weight:900;margin:10px 0">${ok}/${s.tasks.length}</p><p style="color:var(--mute);font-weight:700">Düzgün həll etdiyin mövzular daha gec təkrarlanacaq, səhv etdiklərin isə tezliklə qayıdacaq.</p><div class="xpb">⚡ +${ok*3} XP</div><button class="btn" id="rHome">Xəritə</button>`;
+  show('result');$('rBody').innerHTML=h;sfx('good');$('rHome').onclick=home;return}
+ if(s.kind==='puzzle'){const first=S.puz!==today();if(first){S.puz=today();addXP(15)}save();
+  h=`<div style="font-size:80px">🧩</div><h1>Tapmaca həll olundu!</h1><p style="color:var(--mute);font-weight:700">Sabah yeni tapmaca gələcək.</p><div class="xpb">⚡ +${first?15:0} XP</div><button class="btn" id="rHome">Xəritə</button>`;
+  show('result');$('rBody').innerHTML=h;sfx('win');confetti(60);$('rHome').onclick=home}}
+function home(){B=null;show('home');paintHome()}
+
+/* ---------- PLAY vs BOT ---------- */
+let PG=null,PB=null,pset=LS.get('sy-play',{lvl:'0',col:'w'});
+const LV=[{n:'Asan',d:1,r:180},{n:'Orta',d:2,r:40},{n:'Çətin',d:3,r:0}];
+function segPaint(){[['pLvl','lvl'],['pCol','col']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===pset[k])))}
+['pLvl','pCol'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;pset[id==='pLvl'?'lvl':'col']=b.dataset.v;LS.set('sy-play',pset);segPaint()});
+function openPlay(){show('play');$('pSetup').hidden=false;$('pGame').hidden=true;segPaint()}
+$('pClose').onclick=()=>{if(PG&&!PG.over&&PG.hist.length>1){ov('<h2>Oyundan çıxırsan?</h2><button class="btn" id="oc">Davam et</button><button class="btn sec" id="ox">Çıx</button>');$('oc').onclick=closeOv;$('ox').onclick=()=>{closeOv();PG=null;home()}}else{PG=null;home()}};
+$('pStart').onclick=()=>{const me=pset.col==='r'?(Math.random()<.5?'w':'b'):pset.col;PG={me,lvl:+pset.lvl,hist:[C.parse('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1')],sans:[],over:false,seen:{}};
+ $('pSetup').hidden=true;$('pGame').hidden=false;PB=Board($('pBoard'),{coords:true});PB.flip=me==='b';
+ PB.movable=s=>!PG.over&&!PG.think&&PB.pos.turn===PG.me&&C.col(PB.pos.b[s])===PG.me;PB.getMoves=s=>C.moves(PB.pos).filter(m=>m.from===s);
+ PB.onMove=async m=>{await pMove(m,!PB.dragged)};PB.set(PG.hist[0]);pPaint();if(me==='b')botTurn()};
+async function pMove(m,anim){const p=PB.pos,q=C.make(p,m);PG.sans.push(C.san(p,m));PG.hist.push(q);if(anim)await PB.animate(m,q);else{PB.last=[m.from,m.to];PB.set(q);sfx(m.cap?'cap':'move')}pPaint();if(!pEnd())if(q.turn!==PG.me)botTurn()}
+async function botTurn(){PG.think=true;say2('🤔 Düşünür…');await sleep(450);const L=LV[PG.lvl];const m=C.best(PB.pos,L.d,L.r,L.d>=3?90000:40000);PG.think=false;if(!PG||!m)return;await pMove(m,true)}
+function insufficient(p){const pcs=p.b.filter(x=>x&&x.toLowerCase()!=='k');return!pcs.length||(pcs.length===1&&/[nbNB]/.test(pcs[0]))}
+function pEnd(){const p=PB.pos,s=C.status(p),key=C.fen(p).split(' ').slice(0,4).join(' ');PG.seen[key]=(PG.seen[key]||0)+1;let r=null;
+ if(s==='mate')r=p.turn===PG.me?'l':'w';else if(s==='stalemate'||insufficient(p)||p.half>=100||PG.seen[key]>=3)r='d';
+ if(!r){say2(s==='check'?(p.turn===PG.me?'⚠️ Sənə şah elan olundu!':'Şah! 👊'):p.turn===PG.me?'Sənin gedişindir':'');return false}
+ PG.over=true;S.bot[r]=(S.bot[r]||0)+1;const xp=r==='w'?[20,40,60][PG.lvl]:r==='d'?10:3;addXP(xp);
+ const t=r==='w'?'🏆 Qələbə!':r==='l'?'Məğlubiyyət':'🤝 Heç-heçə';say2(t);if(r==='w'){sfx('win');confetti(120)}else sfx(r==='d'?'good':'bad');
+ setTimeout(()=>{ov(`<h2>${t}</h2><p>${s==='mate'?'Mat!':s==='stalemate'?'Pat — heç-heçə.':r==='d'?'Heç-heçə.':''} · +${xp} XP</p><button class="btn" id="ox">Yeni oyun</button><button class="btn sec" id="oc">Lövhəyə bax</button>`);$('ox').onclick=()=>{closeOv();openPlay()};$('oc').onclick=closeOv},900);return true}
+function say2(m){$('pSay').textContent=m||'…'}
+function pPaint(){$('pMoves').innerHTML=PG.sans.map((s,i)=>(i%2?'':`<span>${i/2+1}.</span>`)+`<b>${esc(s)}</b>`).join(' ');$('pMoves').scrollTop=1e9}
+$('pUndo').onclick=()=>{if(!PG||PG.think||PG.hist.length<2)return;let n=PB.pos.turn===PG.me?2:1;if(PG.over){PG.over=false;n=PB.pos.turn===PG.me?2:1}while(n--&&PG.hist.length>1){PG.hist.pop();PG.sans.pop()}PB.last=null;PB.set(PG.hist[PG.hist.length-1]);pPaint();say2('Sənin gedişindir');if(PB.pos.turn!==PG.me)botTurn()};
+$('pFlip').onclick=()=>{if(!PB)return;PB.flip=!PB.flip;PB.render()};
+$('pResign').onclick=()=>{if(!PG||PG.over)return;PG.over=true;S.bot.l=(S.bot.l||0)+1;save();say2('🏳 Təslim oldun');ov('<h2>Təslim oldun</h2><p>Növbəti dəfə alınacaq! 💪</p><button class="btn" id="ox">Yeni oyun</button><button class="btn sec" id="oc">Bağla</button>');$('ox').onclick=()=>{closeOv();openPlay()};$('oc').onclick=closeOv};
+$('pMenu').onclick=()=>$('pResign').onclick();
+
+/* ---------- PROFILE ---------- */
+function openProfile(){show('prof');const L=level(),dn=Object.keys(S.done).length;
+ $('fBody').innerHTML=`<div class="owl"><svg><use href="#owl"/></svg><div class="say">Səviyyə <b>${L.l}</b> şahmatçı! Belə davam et 🦉</div></div>
+  <div class="lvl"><b>Səv. ${L.l}</b><div class="bar"><i style="width:${L.x*100/L.need}%"></i></div><small>${L.x}/${L.need} XP</small></div>
+  <div class="stt"><div><b>${S.xp}</b><small>XP</small></div><div><b>${dn}/${LESSONS.length}</b><small>dərs</small></div><div><b>${totalStars()}</b><small>ulduz</small></div><div><b>${S.streak.best||0}</b><small>ən uzun seriya</small></div><div><b>${Object.keys(S.exams).length}</b><small>imtahan</small></div><div><b>${S.bot.w||0}/${(S.bot.w||0)+(S.bot.l||0)+(S.bot.d||0)}</b><small>bota qələbə</small></div></div>
+  <div class="lbl">Gündəlik hədəf (tapşırıq)</div><div class="seg" id="fGoal">${[5,10,20,30].map(g=>`<button data-v="${g}" class="${S.goal===g?'on':''}">${g}</button>`).join('')}</div>
+  <div class="lbl">Lövhə</div><div class="seg" id="fTheme">${[['classic','Klassik'],['green','Yaşıl'],['blue','Mavi'],['wood','Taxta']].map(([k,n])=>`<button data-v="${k}" class="${(S.theme||'classic')===k?'on':''}"><span style="display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;background:linear-gradient(135deg,${({classic:'#f0d9b5,#f0d9b5 50%,#b58863 50%',green:'#eeeed2,#eeeed2 50%,#769656 50%',blue:'#dee3e6,#dee3e6 50%,#8ca2ad 50%',wood:'#eedcbf,#eedcbf 50%,#b78a5f 50%'})[k]})"></span> ${n}</button>`).join('')}</div>
+  <div class="lbl">Səs</div><div class="seg" id="fSnd"><button data-v="1" class="${S.sound?'on':''}">🔊 Açıq</button><button data-v="0" class="${S.sound?'':'on'}">🔇 Bağlı</button></div>
+  <div style="height:16px"></div><button class="btn sec" id="fReset">Bütün irəliləyişi sıfırla</button>
+  <p style="color:var(--mute);font-size:13px;text-align:center;margin-top:16px">İrəliləyiş bu cihazda saxlanır.</p>`;
+ $('fGoal').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.goal=+b.dataset.v;save();openProfile()};
+ $('fTheme').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.theme=b.dataset.v;save();applyTheme();openProfile()};
+ $('fSnd').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sound=b.dataset.v==='1';save();openProfile();sfx('good')};
+ $('fReset').onclick=()=>{ov('<h2>Sıfırlansın?</h2><p>Bütün dərslər, ulduzlar və XP silinəcək. Bunu geri qaytarmaq olmur.</p><button class="btn" id="oc">Ləğv et</button><button class="btn sec" id="ox" style="color:var(--bad)">Bəli, sıfırla</button>');$('oc').onclick=closeOv;$('ox').onclick=()=>{try{localStorage.removeItem('sy-state')}catch(e){}location.reload()}}}
+$('fClose').onclick=home;
+
+/* android back */
+window.__sy={fen:()=>B&&B.pos?C.fen(B.pos):null,busy:()=>!!(B&&B.busy)};
+window.syBack=()=>{if($('ov').classList.contains('on')){closeOv();return true}if($('home').classList.contains('on'))return false;if($('lesson').classList.contains('on')){$('lClose').onclick();return true}if($('play').classList.contains('on')){$('pClose').onclick();return true}home();return true};
+
+/* ================= REMOTE CONTENT + ADMIN ================= */
+const DB='https://deniz-doyusu-default-rtdb.europe-west1.firebasedatabase.app/',KEY='AIzaSyDU_6S91DTIVDSlIfpiIZb5I7RyTy34wjE';
+let REMOTE=LS.get('sy-remote',{steps:null,daily:{},admin:null});
+let ADM=LS.get('sy-admin',null);
+function isAdmin(){return!!(ADM&&REMOTE.admin&&REMOTE.admin===ADM.uid)}
+const BUILTIN=COURSE.slice();
+const clone=o=>JSON.parse(JSON.stringify(o));
+function arr(x){return Array.isArray(x)?x.filter(v=>v!=null):x&&typeof x==='object'?Object.keys(x).sort((a,b)=>a-b).map(k=>x[k]).filter(v=>v!=null):[]}
+function normStep(id,s){s=clone(s);s.id=id;s.remote=1;s.mods=arr(s.mods).map(m=>({n:m.n||'Modul',ls:arr(m.ls).map(l=>({...l,th:arr(l.th).map(t=>({...t,hl:arr(t.hl),arrows:arr(t.arrows)})),tasks:arr(l.tasks).map(normTask)}))}));if(s.exam&&!s.exam.n)s.exam.n=s.n+' imtahanı';return s}
+function normTask(t){t={...t};['ok','stars','seq','set','opts','hl','pre'].forEach(k=>{if(t[k]!==undefined)t[k]=arr(t[k])});return t}
+const BIDS=BUILTIN.map(s=>s.id);
+function mergeRemote(){COURSE.length=0;const st=REMOTE.steps||{};
+ BUILTIN.forEach(s=>COURSE.push(st[s.id]?normStep(s.id,st[s.id]):s));
+ Object.keys(st).filter(id=>!BIDS.includes(id)).map(id=>normStep(id,st[id])).sort((a,b)=>(a.order||0)-(b.order||0)).forEach(s=>COURSE.push(s));buildLessons()}
+function builtinClone(id){const s=BUILTIN.find(x=>x.id===id);const o=JSON.parse(JSON.stringify(s,(k,v)=>k==='step'||k==='mod'?undefined:v));o.mods.forEach(m=>m.ls.forEach(l=>{l.icon=l.icon||ICON[l.id]||s.icon}));return o}
+async function fget(path){const r=await fetch(DB+path+'.json');if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function loadRemote(){try{const t=today();const [steps,d,admin]=await Promise.all([fget('chess/steps'),fget('chess/daily/'+t),fget('chess/admin')]);
+ REMOTE={steps:steps||{},daily:d?{[t]:normTask(d)}:{},admin:admin||null};LS.set('sy-remote',REMOTE);mergeRemote();if($('home').classList.contains('on'))paintHome()}catch(e){/* oflayn — keşdən istifadə */}}
+if(REMOTE.daily)Object.keys(REMOTE.daily).forEach(k=>{if(k!==today())delete REMOTE.daily[k]});
+mergeRemote();
+
+/* ---- auth ---- */
+const AERR={EMAIL_EXISTS:'Bu e-poçt artıq qeydiyyatdadır — "Daxil ol" seç.',INVALID_LOGIN_CREDENTIALS:'E-poçt və ya şifrə yanlışdır.',INVALID_PASSWORD:'Şifrə yanlışdır.',EMAIL_NOT_FOUND:'Bu e-poçt tapılmadı.',INVALID_EMAIL:'E-poçt düzgün deyil.',MISSING_PASSWORD:'Şifrəni yaz.',TOO_MANY_ATTEMPTS_TRY_LATER:'Çox cəhd oldu, bir az sonra yoxla.'};
+async function authReq(signup,email,password){const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${signup?'signUp':'signInWithPassword'}?key=${KEY}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})});
+ const j=await r.json();if(j.error){const c=String(j.error.message||'').split(' ')[0];throw new Error(AERR[c]||(c.startsWith('WEAK_PASSWORD')?'Şifrə ən azı 6 simvol olmalıdır.':c))}
+ ADM={uid:j.localId,email:j.email,idToken:j.idToken,refreshToken:j.refreshToken,exp:Date.now()+(+j.expiresIn)*1000};LS.set('sy-admin',ADM)}
+async function adminToken(){if(!ADM)throw new Error('Daxil olmamısan');if(Date.now()<ADM.exp-60000)return ADM.idToken;
+ const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(ADM.refreshToken)});const j=await r.json();
+ if(!j.id_token)throw new Error('Sessiya bitib, yenidən daxil ol');ADM.idToken=j.id_token;ADM.refreshToken=j.refresh_token;ADM.exp=Date.now()+(+j.expires_in)*1000;LS.set('sy-admin',ADM);return ADM.idToken}
+async function fwrite(path,val,method='PUT'){const tok=await adminToken();const r=await fetch(DB+path+'.json?auth='+tok,{method,headers:{'Content-Type':'application/json'},body:method==='DELETE'?undefined:JSON.stringify(val)});if(!r.ok){const t=await r.text();throw new Error(r.status===401?'İcazə yoxdur':t.slice(0,120))}return r.json()}
+
+/* ---- admin screen ---- */
+const ASec=document.createElement('section');ASec.className='scr';ASec.id='admin';ASec.innerHTML='<div class="lt"><button class="icb" id="aBack" aria-label="Geri">←</button><h2 style="flex:1;font-size:20px" id="aTitle">Admin</h2><span id="aTop"></span></div><div id="aBody"></div>';document.body.insertBefore(ASec,$('ov'));
+let AV=[];/* view stack */
+function aPush(v){AV.push(v);aRender()}
+function aPop(){AV.pop();if(!AV.length){home();return}aRender()}
+$('aBack').onclick=()=>{const v=AV[AV.length-1];if(v&&v.dirty&&!confirm('Yadda saxlanmamış dəyişikliklər itəcək. Çıxılsın?'))return;aPop()};
+function adminBack(){show('admin');aRender()}
+let brandTaps=[];document.querySelector('.brand').addEventListener('click',()=>{const n=Date.now();brandTaps=brandTaps.filter(t=>n-t<2500);brandTaps.push(n);if(brandTaps.length>=5){brandTaps=[];openAdmin()}});
+function openAdmin(){show('admin');AV=[];aPush({v:ADM?'check':'login'})}
+const NETERR='Serverə qoşulmaq alınmadı. İnternet bağlantısını yoxla. (Claude önizləməsində internet bağlıdır — admin paneli tətbiqdə/APK-da işləyir.)';
+function aRender(){const v=AV[AV.length-1];const B_=$('aBody');$('aTop').innerHTML='';
+ ({login:aLogin,check:aCheck,home:aHome,daily:aDaily,step:aStep,lesson:aLesson,task:aTask})[v.v](v,B_)}
+function aLogin(v,el){$('aTitle').textContent='Admin girişi';
+ el.innerHTML=`<div class="owl"><svg><use href="#owl"/></svg><div class="say">Bu bölmə yalnız admin üçündür. E-poçt və şifrənlə daxil ol.</div></div>
+ <div class="acard"><label class="fl">E-poçt</label><input id="aEm" type="email" autocomplete="username" value="${esc(ADM?ADM.email:'')}"><label class="fl">Şifrə</label><input id="aPw" type="password" autocomplete="current-password">
+ <div class="err" id="aErr"></div><button class="btn" id="aIn">Daxil ol</button><button class="btn sec" id="aUp" style="margin-top:10px">İlk dəfədir — hesab yarat</button></div>`;
+ const go=async up=>{$('aErr').textContent='';try{await authReq(up,$('aEm').value.trim(),$('aPw').value);AV=[{v:'check'}];aRender()}catch(e){$('aErr').textContent=e.message==='Failed to fetch'?NETERR:e.message}};
+ $('aIn').onclick=()=>go(false);$('aUp').onclick=()=>go(true)}
+async function aCheck(v,el){$('aTitle').textContent='Admin';el.innerHTML='<p class="note">Yoxlanılır…</p>';
+ try{const a=await fget('chess/admin');REMOTE.admin=a;LS.set('sy-remote',REMOTE);
+  if(a===ADM.uid){AV=[{v:'home',tab:'daily'}];return aRender()}
+  if(!a){el.innerHTML=`<div class="acard"><h3>Admin təyin olunmayıb</h3><p class="note">Hesabın: <b>${esc(ADM.email)}</b>. Bu hesabı tətbiqin yeganə admini et. Bundan sonra başqa heç kim admin ola bilməyəcək.</p><div class="err" id="aErr"></div><button class="btn" id="aClaim">Mən adminəm</button><button class="btn sec" id="aOut" style="margin-top:10px">Çıxış</button></div>`;
+   $('aClaim').onclick=async()=>{try{await fwrite('chess/admin',ADM.uid);REMOTE.admin=ADM.uid;LS.set('sy-remote',REMOTE);toast('✓ Sən artıq adminsən');AV=[{v:'home',tab:'daily'}];aRender()}catch(e){$('aErr').textContent=e.message}};$('aOut').onclick=logout;return}
+  el.innerHTML=`<div class="acard"><h3>İcazə yoxdur</h3><p class="note">${esc(ADM.email)} admin deyil.</p><button class="btn sec" id="aOut">Çıxış</button></div>`;$('aOut').onclick=logout}
+ catch(e){el.innerHTML=`<div class="acard"><p class="err">${NETERR}</p><button class="btn sec" id="aRe">Yenidən yoxla</button></div>`;$('aRe').onclick=aRender}}
+function logout(){ADM=null;try{localStorage.removeItem('sy-admin')}catch(e){}home()}
+async function aHome(v,el){$('aTitle').textContent='Admin panel';$('aTop').innerHTML='<button class="icb" id="aLo" title="Çıxış">🚪</button>';$('aLo').onclick=()=>{if(confirm('Admin hesabından çıxılsın?'))logout()};
+ el.innerHTML=`<div class="seg" id="aTabs"><button data-v="daily" class="${v.tab==='daily'?'on':''}">🧩 Gündəlik məsələlər</button><button data-v="steps" class="${v.tab==='steps'?'on':''}">🪜 Pillələr</button></div><div id="aList"><p class="note">Yüklənir…</p></div>`;
+ $('aTabs').onclick=e=>{const b=e.target.closest('button');if(b){v.tab=b.dataset.v;aRender()}};
+ try{if(v.tab==='daily'){const keys=await fget('chess/daily')||{};const L=$('aList');if(!L)return;let h='<p class="note">Hər gün üçün bir məsələ. Boş günlərdə tətbiq daxili tapmacalardan birini göstərir.</p><div class="alist">';
+   for(let i=-3;i<31;i++){const d=today(i),t=keys[d];const T=t?normTask(t):null;h+=`<button class="arow ${i===0?'today':''}" data-d="${d}"><b>${d.slice(8)}.${d.slice(5,7)}</b><span>${i===0?'<em>Bu gün</em> ':''}${T?esc(typeName(T))+' — '+esc(T.q||''):'<span class="note">boş</span>'}</span><i>${T?'✓':'+'}</i></button>`}
+   L.innerHTML=h+'</div>';L.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=b.dataset.d;aPush({v:'daily',date:d,task:keys[d]?normTask(keys[d]):null})}}
+  else{const steps=await fget('chess/steps')||{};REMOTE.steps=steps;LS.set('sy-remote',REMOTE);mergeRemote();const L=$('aList');if(!L)return;let ids=Object.keys(steps).sort((a,b)=>(steps[a].order||0)-(steps[b].order||0));
+   let h=`<p class="note">Bütün pillələri dəyişə bilərsən. Daxili pillələri dəyişəndə serverdəki versiya istifadə olunur; "Orijinala qaytar" ilə əvvəlki halına dönür. "Qaralama" pillələri yalnız sən görürsən.</p><div class="lbl">Daxili pillələr</div><div class="alist">`;
+   BUILTIN.forEach((b0,i)=>{const ov=steps[b0.id];const s=ov?normStep(b0.id,ov):b0;const n=s.mods.reduce((a,m)=>a+m.ls.length,0);h+=`<div class="arow"><span class="sw" style="background:${s.color}"></span><button class="grow" data-b="${b0.id}"><b>Pillə ${i+1}. ${esc(s.n)}</b> ${ov?'<em>dəyişdirilib</em>':''}<br><small class="note">${s.mods.length} modul · ${n} dərs</small></button></div>`});
+   h+='</div><div class="lbl" style="margin-top:14px">Sənin pillələrin</div><div class="alist">';
+   ids=ids.filter(id=>!BIDS.includes(id));
+   ids.forEach((id,i)=>{const s=normStep(id,steps[id]);const n=s.mods.reduce((a,m)=>a+m.ls.length,0);h+=`<div class="arow"><span class="sw" style="background:${s.color}"></span><button class="grow" data-s="${id}"><b>${esc(s.n)}</b> ${s.draft?'<em>qaralama</em>':''}<br><small class="note">${s.mods.length} modul · ${n} dərs</small></button><button class="mini-b" data-up="${id}" ${i?'':'disabled'}>↑</button><button class="mini-b" data-dn="${id}" ${i<ids.length-1?'':'disabled'}>↓</button></div>`});
+   h+='</div><button class="btn" id="aNewS" style="margin-top:12px">+ Yeni pillə</button>';L.innerHTML=h;
+   $('aNewS').onclick=()=>aPush({v:'step',id:'x'+Date.now().toString(36),s:{n:'Yeni pillə',sub:'',color:'#d64b5c',icon:'R',draft:true,order:Date.now(),exam:{n:'',count:8},mods:[{n:'Modul 1',ls:[]}]},isNew:true});
+   L.onclick=async e=>{const b=e.target.closest('[data-s],[data-up],[data-dn],[data-b]');if(!b)return;if(b.dataset.b){const id=b.dataset.b;return aPush({v:'step',id,builtin:true,s:steps[id]?normStep(id,steps[id]):builtinClone(id)})}if(b.dataset.s)return aPush({v:'step',id:b.dataset.s,s:normStep(b.dataset.s,steps[b.dataset.s])});
+    const id=b.dataset.up||b.dataset.dn,j=ids.indexOf(id)+(b.dataset.up?-1:1),o=ids[j];if(!o)return;try{const a=steps[id].order||0,c=steps[o].order||0;await fwrite('chess/steps/'+id+'/order',c===a?c-1:c);await fwrite('chess/steps/'+o+'/order',a);aRender()}catch(er){toast(er.message)}}}}
+ catch(e){const L=$('aList');if(L)L.innerHTML=`<p class="err">${NETERR}</p>`}}
+const TT=[['mate','N gedişdə mat'],['win','Material qazan (taktika)'],['move','Düzgün gediş'],['check','Şah elan et'],['safe','Fiquru xilas et'],['check2','2 gedişdə şah'],['stars','Ulduz yığ / fiqurları vur'],['play','Kompüterə qarşı mat'],['quiz','Sual (test)'],['find','Xana tap'],['mark','Xanaları işarələ']];
+function kindOf(t){if(t.t==='move')return t.goal==='check'?'check':t.goal==='safe'?'safe':t.goal==='mate'?'mate':'move';return t.t}
+function editable(t){return!t.pre&&TT.some(x=>x[0]===kindOf(t))}
+function typeName(t){if(!editable(t))return({drill:'Sürət oyunu',king:'Şahı qaçır',capture:'Şah elan edəni vur',block:'Araya fiqur qoy'})[t.t==='move'?t.goal:t.t]||(t.pre?'Keçiddə vurma (xüsusi)':t.t);const k=kindOf(t);return(TT.find(x=>x[0]===k)||[0,k])[1]}
+
+/* ---- daily ---- */
+function aDaily(v,el){$('aTitle').textContent='Məsələ · '+v.date;
+ taskEditor(el,v,v.task,{daily:true,onSave:async t=>{await fwrite('chess/daily/'+v.date,t);if(v.date===today()){REMOTE.daily={[today()]:t};LS.set('sy-remote',REMOTE)}toast('✓ Yadda saxlanıldı');v.dirty=false;aPop()},
+  onDelete:v.task?async()=>{await fwrite('chess/daily/'+v.date,null,'DELETE');if(v.date===today()){REMOTE.daily={};LS.set('sy-remote',REMOTE)}toast('Silindi');v.dirty=false;aPop()}:null})}
+
+/* ---- step editor ---- */
+const COLS=['#2f9e6e','#e0892b','#7a5cd6','#d64b5c','#3a7bd5','#8a6d3b','#16a2a2','#c2418f'];
+function aStep(v,el){const s=v.s;$('aTitle').textContent=v.isNew?'Yeni pillə':'Pillə';
+ el.innerHTML=`<div class="acard"><label class="fl">Adı</label><input id="sN" value="${esc(s.n)}" maxlength="40"><label class="fl">Qısa təsvir</label><input id="sSub" value="${esc(s.sub||'')}" maxlength="60">
+  <label class="fl">Rəng</label><div class="sws">${COLS.map(c=>`<button data-c="${c}" style="background:${c}" class="${s.color===c?'on':''}"></button>`).join('')}</div>
+  <label class="fl">Nişan</label><div class="sws pcs">${'PNBRQK'.split('').map(p=>`<button data-i="${p}" class="${s.icon===p?'on':''}"><svg viewBox="0 0 45 45"><use href="#p${p}" style="--pf:#fff;--ps:#222;--pd:#222"/></svg></button>`).join('')}</div>
+  <label class="fl">İmtahan: tapşırıq sayı (0 — imtahansız)</label><input id="sEx" type="number" min="0" max="30" value="${s.exam?s.exam.count:0}">
+  <label class="chk" ${v.builtin?'hidden':''}><input type="checkbox" id="sDr" ${s.draft?'checked':''}> Qaralama (istifadəçilər görmür)</label></div>
+  <div id="sMods"></div><button class="btn sec" id="sAddM">+ Modul</button>
+  <div class="err" id="aErr"></div><button class="btn" id="sSave" style="margin-top:14px">💾 Pilləni yadda saxla</button>${v.isNew?'':v.builtin?((REMOTE.steps||{})[v.id]?'<button class="btn sec" id="sDel" style="margin-top:10px;color:var(--bad)">Orijinala qaytar</button>':''):'<button class="btn sec" id="sDel" style="margin-top:10px;color:var(--bad)">Pilləni sil</button>'}`;
+ const dirty=()=>{v.dirty=true};
+ el.querySelectorAll('input').forEach(i=>i.oninput=dirty);
+ el.querySelector('.sws').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;s.color=b.dataset.c;dirty();aRender()};
+ el.querySelector('.pcs').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;s.icon=b.dataset.i;dirty();aRender()};
+ const grab=()=>{s.n=$('sN').value.trim()||'Pillə';s.sub=$('sSub').value.trim();const c=+$('sEx').value||0;s.exam=c?{n:s.n+' imtahanı',count:Math.min(30,c)}:null;s.draft=$('sDr').checked};
+ const M=$('sMods');M.innerHTML=s.mods.map((m,i)=>`<div class="acard"><div class="row" style="align-items:center"><input data-mn="${i}" value="${esc(m.n)}" style="flex:1"><button class="mini-b" data-mu="${i}" ${i?'':'disabled'}>↑</button><button class="mini-b" data-md="${i}">✕</button></div>
+   <div class="alist" style="margin-top:8px">${m.ls.map((l,j)=>`<div class="arow"><button class="grow" data-l="${i}.${j}"><b>${esc(l.n)}</b><br><small class="note">${l.th.length} nəzəriyyə · ${l.tasks.length} tapşırıq</small></button><button class="mini-b" data-lu="${i}.${j}" ${j?'':'disabled'}>↑</button></div>`).join('')}</div>
+   <button class="btn sec" data-al="${i}" style="margin-top:8px;min-height:42px">+ Dərs</button></div>`).join('');
+ M.oninput=e=>{const i=e.target.dataset.mn;if(i!==undefined){s.mods[i].n=e.target.value;dirty()}};
+ M.onclick=e=>{const b=e.target.closest('button');if(!b)return;grab();const d=b.dataset;
+  if(d.mu){const i=+d.mu;[s.mods[i-1],s.mods[i]]=[s.mods[i],s.mods[i-1]];dirty();return aRender()}
+  if(d.md){const i=+d.md;if(s.mods[i].ls.length&&!confirm('Modul və içindəki dərslər silinsin?'))return;s.mods.splice(i,1);dirty();return aRender()}
+  if(d.al){const i=+d.al;const l={id:'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:'Yeni dərs',icon:s.icon,th:[],tasks:[]};s.mods[i].ls.push(l);dirty();return aPush({v:'lesson',l,parent:v})}
+  if(d.l){const[i,j]=d.l.split('.').map(Number);return aPush({v:'lesson',l:s.mods[i].ls[j],parent:v,mi:i,li:j})}
+  if(d.lu){const[i,j]=d.lu.split('.').map(Number);const L=s.mods[i].ls;[L[j-1],L[j]]=[L[j],L[j-1]];dirty();return aRender()}};
+ $('sAddM').onclick=()=>{grab();s.mods.push({n:'Modul '+(s.mods.length+1),ls:[]});dirty();aRender()};
+ $('sSave').onclick=async()=>{grab();const out=clone(s);delete out.id;delete out.remote;out.mods.forEach(m=>m.ls.forEach(l=>{delete l.step;delete l.mod}));
+  try{$('sSave').disabled=true;await fwrite('chess/steps/'+v.id,out);v.dirty=false;v.isNew=false;REMOTE.steps=REMOTE.steps||{};REMOTE.steps[v.id]=out;LS.set('sy-remote',REMOTE);mergeRemote();toast('✓ Pillə yadda saxlanıldı');aRender()}catch(e){$('aErr').textContent=e.message==='Failed to fetch'?NETERR:e.message;$('sSave').disabled=false}};
+ const del=$('sDel');if(del)del.onclick=async()=>{if(!confirm(v.builtin?'Bütün dəyişikliklər silinsin və pillə orijinal halına qayıtsın?':'"'+s.n+'" pilləsi tamamilə silinsin? Bunu geri qaytarmaq olmur.'))return;try{await fwrite('chess/steps/'+v.id,null,'DELETE');delete REMOTE.steps[v.id];LS.set('sy-remote',REMOTE);mergeRemote();v.dirty=false;toast('Silindi');aPop()}catch(e){$('aErr').textContent=e.message}}}
+
+/* ---- lesson editor ---- */
+function aLesson(v,el){const l=v.l;$('aTitle').textContent='Dərs';const dirty=()=>{v.parent.dirty=true};
+ el.innerHTML=`<div class="acard"><label class="fl">Dərsin adı</label><input id="lN" value="${esc(l.n)}" maxlength="40">
+  <label class="fl">Nişan</label><div class="sws pcs">${'PNBRQK'.split('').map(p=>`<button data-i="${p}" class="${(l.icon||'P')===p?'on':''}"><svg viewBox="0 0 45 45"><use href="#p${p}" style="--pf:#fff;--ps:#222;--pd:#222"/></svg></button>`).join('')}</div></div>
+  <div class="lbl">Nəzəriyyə kartları</div><div id="lTh"></div><button class="btn sec" id="lAddT">+ Nəzəriyyə kartı</button>
+  <div class="lbl" style="margin-top:16px">Tapşırıqlar</div><div class="alist" id="lTasks"></div><button class="btn sec" id="lAddK" style="margin-top:8px">+ Tapşırıq</button>
+  <div class="row" style="margin-top:16px"><button class="btn acc" id="lPrev">▶ Önizlə</button></div>
+  <button class="btn sec" id="lDel" style="margin-top:10px;color:var(--bad)">Dərsi sil</button>
+  <p class="note" style="text-align:center">Dəyişikliklər pillə səhifəsində "Yadda saxla" basanda serverə yazılır.</p>`;
+ $('lN').oninput=e=>{l.n=e.target.value;dirty()};
+ el.querySelector('.pcs').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;l.icon=b.dataset.i;dirty();aRender()};
+ const T=$('lTh');T.innerHTML=l.th.map((c,i)=>`<div class="acard"><div class="row" style="align-items:center"><input data-th="${i}" data-k="h" value="${esc(c.h||'')}" placeholder="Başlıq" style="flex:1"><button class="mini-b" data-tu="${i}" ${i?'':'disabled'}>↑</button><button class="mini-b" data-tx="${i}">✕</button></div>
+  <textarea data-th="${i}" data-k="p" rows="3" placeholder="Mətn. **qalın** yazmaq üçün ulduzlardan istifadə et">${esc(c.p||'')}</textarea>
+  ${c.fen?`<div class="mini" style="max-width:180px" id="thm${i}"></div>`:''}<button class="btn sec" data-tb="${i}" style="min-height:40px;margin-top:6px">${c.fen?'✎ Lövhəni dəyiş':'+ Lövhə əlavə et'}</button>${c.fen?`<button class="btn sec" data-tr="${i}" style="min-height:40px;margin-top:6px">Lövhəni sil</button>`:''}</div>`).join('');
+ l.th.forEach((c,i)=>{if(c.fen)mini($('thm'+i),c)});
+ T.oninput=e=>{const d=e.target.dataset;if(d.th!==undefined){l.th[d.th][d.k]=e.target.value;dirty()}};
+ T.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tu){const i=+d.tu;[l.th[i-1],l.th[i]]=[l.th[i],l.th[i-1]];dirty();aRender()}
+  if(d.tx){l.th.splice(+d.tx,1);dirty();aRender()}
+  if(d.tr){const c=l.th[+d.tr];delete c.fen;c.hl=[];c.arrows=[];dirty();aRender()}
+  if(d.tb){const c=l.th[+d.tb];aPush({v:'task',theory:true,card:c,parent:v.parent,onSave:t=>{c.fen=t.fen;c.hl=t.hl||[];dirty()}})}};
+ $('lAddT').onclick=()=>{l.th.push({h:'',p:''});dirty();aRender()};
+ const K=$('lTasks');K.innerHTML=l.tasks.map((t,i)=>`<div class="arow"><button class="grow" data-k="${i}"><b>${i+1}. ${esc(typeName(t))}</b><br><small class="note">${esc((t.q||'').replace(/\*\*/g,'').slice(0,60))}</small></button><button class="mini-b" data-ku="${i}" ${i?'':'disabled'}>↑</button><button class="mini-b" data-kx="${i}">✕</button></div>`).join('')||'<p class="note">Hələ tapşırıq yoxdur</p>';
+ K.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.k){if(!editable(l.tasks[+d.k]))return toast('Bu xüsusi tapşırıq redaktorda dəyişdirilmir — silə və ya yerini dəyişə bilərsən');}
+  if(d.k)return aPush({v:'task',task:l.tasks[+d.k],parent:v.parent,onSave:t=>{l.tasks[+d.k]=t;dirty()}});
+  if(d.ku){const i=+d.ku;[l.tasks[i-1],l.tasks[i]]=[l.tasks[i],l.tasks[i-1]];dirty();aRender()}
+  if(d.kx){if(!confirm('Tapşırıq silinsin?'))return;l.tasks.splice(+d.kx,1);dirty();aRender()}};
+ $('lAddK').onclick=()=>aPush({v:'task',task:null,parent:v.parent,onSave:t=>{l.tasks.push(t);dirty()}});
+ $('lPrev').onclick=()=>{if(!l.tasks.length&&!l.th.length)return toast('Dərs boşdur');startSession({kind:'preview',lesson:{...l},theory:l.th.filter(c=>c.h||c.p),tasks:l.tasks.map(t=>({t,l}))})};
+ $('lDel').onclick=()=>{if(!confirm('Dərs silinsin?'))return;const s=v.parent.s;s.mods.forEach(m=>{const k=m.ls.indexOf(l);if(k>=0)m.ls.splice(k,1)});dirty();aPop()}}
+
+/* ---- task editor ---- */
+function aTask(v,el){$('aTitle').textContent=v.theory?'Nəzəriyyə lövhəsi':v.task?'Tapşırığı dəyiş':'Yeni tapşırıq';
+ taskEditor(el,v,v.theory?{t:'quiz',fen:v.card.fen||'8/8/8/8/8/8/8/8 w - - 0 1',hl:v.card.hl||[]}:v.task,{theory:!!v.theory,onSave:async t=>{v.onSave(t);if(v.parent)v.parent.dirty=true;aPop()}})}
+const DEFQ={mate:n=>n>1?n+' gedişdə mat ver':'Mat ver',win:()=>'Taktik zərbə ilə material qazan',move:()=>'Ən yaxşı gedişi tap',check:()=>'Şah elan et',safe:()=>'Fiqurunu xilas et',check2:()=>'2 gedişdə şah elan et',stars:()=>'Bütün ulduzları yığ',play:()=>'Kompüterə qarşı mat ver',quiz:()=>'',find:()=>'Xananı tap',mark:()=>'Xanaları işarələ'};
+function toEdit(t){if(!t)return{k:'mate',q:'',fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',n:1,min:3,moves:2,ok:[],hint:'',stars:[],limit:30,opts:['',''],a:0,seq:[],set:[],hl:[],qb:false};
+ const k=kindOf(t);return{k,q:t.q||'',fen:t.fen||'8/8/8/8/8/8/8/8 w - - 0 1',n:t.t==='mate'?t.n:1,min:t.min||3,moves:t.moves||2,ok:t.ok||[],hint:t.hint||'',stars:t.stars||[],limit:t.limit||30,opts:t.opts&&t.opts.length?t.opts.slice():['',''],a:t.a||0,seq:t.seq||[],set:t.set||[],hl:t.hl||[],qb:!!(t.t==='quiz'&&t.fen)}}
+const NEEDK=['mate','win','move','check','play'];
+function deriveCastle(p){let c='';if(p.b[4]==='K'){if(p.b[7]==='R')c+='K';if(p.b[0]==='R')c+='Q'}if(p.b[60]==='k'){if(p.b[63]==='r')c+='k';if(p.b[56]==='r')c+='q'}p.castle=c;return p}
+function checkPos(p,k){const e=[];for(let s=0;s<64;s++){const x=p.b[s];if(x&&x.toLowerCase()==='p'&&(s<8||s>55))e.push('Piyada 1-ci və ya 8-ci cərgədə ola bilməz ('+C.sqName(s)+')')}
+ const K=p.b.filter(x=>x==='K').length,k2=p.b.filter(x=>x==='k').length;if(K>1||k2>1)e.push('Hər tərəfin yalnız bir şahı ola bilər');
+ if(NEEDK.includes(k)&&(K!==1||k2!==1))e.push('Bu tapşırıq üçün hər iki şah lövhədə olmalıdır');
+ if(K&&k2){const o={...p,turn:p.turn==='w'?'b':'w'};if(C.inCheck(o))e.push('Gediş etməyən tərəfin şahı şah altında ola bilməz');}
+ if(['check2','safe','stars'].includes(k)&&p.turn!=='w')e.push('Bu tapşırıqda ağlar gediş etməlidir');
+ if(k==='check2'&&k2!==1)e.push('Qara şah lövhədə olmalıdır');return e}
+function starsPar(p,tg){let q=[{p,left:tg}],seen=new Set();for(let d=1;d<=10;d++){const nq=[];for(const s of q)for(const m of C.pseudo({...s.p,turn:'w',castle:''})){if(m.promo&&m.promo!=='Q')continue;const np=C.make({...s.p,turn:'w'},m);np.turn='w';const left=s.left.filter(x=>x!==C.sqName(m.to));if(!left.length)return d;const key=np.b.join()+left;if(seen.has(key))continue;seen.add(key);nq.push({p:np,left})}q=nq;if(q.length>60000)return-1}return-1}
+function minCheck2(p){let q=[p],seen=new Set();for(let d=1;d<=2;d++){const nq=[];for(const s of q)for(const m of C.pseudo({...s,turn:'w',castle:''})){const np=C.make({...s,turn:'w'},m);np.turn='b';if(C.inCheck(np))return d;np.turn='w';const key=np.b.join();if(!seen.has(key)){seen.add(key);nq.push(np)}}q=nq}return 9}
+function validate(E){const e=[];let p;try{p=deriveCastle(C.parse(E.fen))}catch(x){return{e:['FEN düzgün deyil']}}let info='',task=null;const k=E.k,q=(E.q||'').trim()||DEFQ[k](E.n);
+ const usesBoard=!['quiz','find','mark'].includes(k)||(k==='quiz'&&E.qb)||k==='find'||k==='mark';
+ if(usesBoard)e.push(...checkPos(p,k));const fen=C.fen(p);
+ if(!e.length)switch(k){
+  case'mate':{const m=findMate(p,E.n);if(!m)e.push(`${E.n} gedişdə mat tapılmadı`);else if(E.n>1&&findMate(p,E.n-1))e.push(`Daha tez mat var (${E.n-1} gedişdə) — sayı azalt`);else{info=`✓ Həll: ${C.san(p,m)}…`;task={t:'mate',n:E.n,q,fen}}break}
+  case'win':{const h=E.hint&&C.find(p,E.hint);if(!h){e.push('Həll gedişini lövhədə göstər ("Həll gedişini yaz")');break}const m0=matVal(p),q1=C.make(p,h);let worst=99;
+   for(const r of C.moves(q1)){const q2=C.make(q1,r);let bw=-99;for(const w of C.moves(q2)){const q3=C.make(q2,w);const g=C.status(q3)==='mate'?99:-qsMat(q3)-m0;if(g>bw)bw=g}worst=Math.min(worst,bw)}
+   const g1=-qsMat(q1)-m0,best=Math.max(worst,g1);if(best<E.min)e.push(`Ən yaxşı müdafiədə yalnız +${best} qazanılır (tələb: +${E.min})`);else{info=`✓ ${C.san(p,h)} ilə ən azı +${best} xal`;task={t:'win',q,fen,min:E.min,moves:E.moves,hint:E.hint}}break}
+  case'move':{const ok=E.ok.filter(u=>C.find(p,u));if(!ok.length)e.push('Ən azı bir düzgün gediş yaz');else{info='✓ Qəbul olunan: '+ok.map(u=>C.san(p,C.find(p,u))).join(', ');task={t:'move',q,fen,ok}}break}
+  case'check':{const c=C.moves(p).filter(m=>C.inCheck(C.make(p,m)));if(!c.length)e.push('Şah elan edən gediş yoxdur');else{info='✓ '+c.length+' düzgün gediş';task={t:'move',q,fen,goal:'check'}}break}
+  case'safe':{const th=threats(p);if(!th.length)e.push('Heç bir ağ fiqura hücum yoxdur');else if(!C.moves(p).some(m=>{const q2=C.make(p,m);q2.turn='w';return safeW(q2)}))e.push('Bütün fiqurları xilas etmək mümkün deyil');else{info='✓ Düzgündür';task={t:'move',q,fen,goal:'safe'}}break}
+  case'check2':{const d=minCheck2(p);if(d===1)e.push('Bir gedişdə də şah var — vəziyyəti dəyiş');else if(d!==2)e.push('2 gedişdə şah mümkün deyil');else{info='✓ Düzgündür';task={t:'check2',q,fen}}break}
+  case'stars':{const hasW=p.b.some(x=>x&&C.isW(x));const tg=E.stars.length?E.stars:p.b.map((x,i)=>x&&!C.isW(x)?C.sqName(i):null).filter(Boolean);if(!hasW)e.push('Ağ fiqur qoy');else if(!tg.length)e.push('Ulduz (⭐) və ya qara fiqur qoy');else{const par=starsPar(p,tg);if(par<0)e.push('Bütün hədəflərə çatmaq mümkün deyil (və ya çox uzundur)');else{info=`✓ Ən az ${par} gediş`;task={t:'stars',q,fen,par};if(E.stars.length)task.stars=E.stars.slice()}}break}
+  case'play':{if(p.turn!=='w')e.push('Ağlar gediş etməlidir');else if(!C.moves(p).length)e.push('Gediş yoxdur');else{info='✓ Düzgündür';task={t:'play',q,fen,limit:Math.max(5,Math.min(80,E.limit))}}break}
+  case'quiz':{const op=E.opts.map(s=>s.trim()).filter(Boolean);if(!(E.q||'').trim())e.push('Sualı yaz');else if(op.length<2)e.push('Ən azı 2 cavab variantı yaz');else if(!(E.opts[E.a]||'').trim())e.push('Düzgün cavabı seç');else{const a=op.indexOf(E.opts[E.a].trim());task={t:'quiz',q:E.q.trim(),opts:op,a};if(E.qb){task.fen=fen;if(E.hl.length)task.hl=E.hl.slice()}info='✓ Düzgündür'}break}
+  case'find':{if(!E.seq.length)e.push('Lövhədə tapılacaq xanaları seç');else{task={t:'find',q,seq:E.seq.slice()};if(p.b.some(x=>x))task.fen=fen;info='✓ '+E.seq.join(', ')}break}
+  case'mark':{if(!E.set.length)e.push('Lövhədə işarələnəcək xanaları seç');else{task={t:'mark',q,set:E.set.slice()};if(p.b.some(x=>x))task.fen=fen;info='✓ '+E.set.length+' xana'}break}}
+ return{e,info,task}}
+function taskEditor(el,v,t0,o){const E=v.E||(v.E=toEdit(t0));const theory=o.theory;if(theory){E.k='quiz';E.qb=true}
+ v.tool=v.tool||'P';v.rec=v.rec||null;const ks=o.daily?['mate','win','move']:TT.map(x=>x[0]);
+ const showBoard=!['quiz'].includes(E.k)||E.qb;
+ const extra=E.k==='stars'?[['*','⭐']]:E.k==='find'?[['#','①']]:E.k==='mark'?[['+','✓']]:(E.k==='quiz'||theory)?[['h','🟦']]:[];
+ el.innerHTML=`${theory?'':`<div class="acard"><label class="fl">Növ</label><select id="tK">${TT.filter(x=>ks.includes(x[0])).map(([k,n])=>`<option value="${k}" ${k===E.k?'selected':''}>${n}</option>`).join('')}</select>
+  <label class="fl">Tapşırıq mətni ${E.k==='quiz'?'(sual)':'(boş qalsa standart mətn)'}</label><input id="tQ" value="${esc(E.q)}" placeholder="${esc(DEFQ[E.k](E.n))}" maxlength="140">
+  ${E.k==='mate'?`<label class="fl">Neçə gedişdə?</label><div class="seg" id="tN">${[1,2,3].map(n=>`<button data-v="${n}" class="${E.n===n?'on':''}">${n}</button>`).join('')}</div>`:''}
+  ${E.k==='win'?`<div class="row"><div style="flex:1"><label class="fl">Minimum qazanc (xal)</label><input id="tMin" type="number" min="1" max="9" value="${E.min}"></div><div style="flex:1"><label class="fl">Gediş sayı</label><input id="tMv" type="number" min="1" max="4" value="${E.moves}"></div></div>`:''}
+  ${E.k==='play'?`<label class="fl">Gediş limiti</label><input id="tLim" type="number" min="5" max="80" value="${E.limit}">`:''}
+  ${E.k==='quiz'?`<label class="fl">Cavablar (düzgün olanı seç)</label>${E.opts.map((x,i)=>`<div class="row" style="align-items:center;margin-bottom:6px"><input type="radio" name="tA" data-a="${i}" ${E.a===i?'checked':''} style="width:22px;height:22px;flex:none"><input data-o="${i}" value="${esc(x)}" style="flex:1"><button class="mini-b" data-ox="${i}" ${E.opts.length>2?'':'disabled'}>✕</button></div>`).join('')}${E.opts.length<4?'<button class="mini-b" id="tAddO" style="width:auto;padding:0 12px">+ variant</button>':''}<label class="chk"><input type="checkbox" id="tQb" ${E.qb?'checked':''}> Lövhə göstər</label>`:''}
+ </div>`}
+ ${showBoard?`<div class="acard"><div class="pal" id="tPal">${'KQRBNP'.split('').map(x=>`<button data-t="${x}" class="${v.tool===x?'on':''}">${pieceSVG(x)}</button>`).join('')}${'kqrbnp'.split('').map(x=>`<button data-t="${x}" class="${v.tool===x?'on':''}">${pieceSVG(x)}</button>`).join('')}<button data-t="x" class="${v.tool==='x'?'on':''}" style="font-size:20px">🧽</button>${extra.map(([k,n])=>`<button data-t="${k}" class="${v.tool===k?'on':''}" style="font-size:20px">${n}</button>`).join('')}</div>
+  <div class="bwrap" id="tB" style="max-width:420px;margin-top:8px"></div>
+  ${v.rec?`<p class="say ok" style="margin-top:10px">${v.rec==='ok'?'Düzgün gedişi lövhədə et':'Həll gedişini (ilk gediş) lövhədə et'} <button class="mini-b" id="tRecX" style="width:auto;padding:0 10px">Ləğv</button></p>`:''}
+  <div class="row" style="margin-top:10px;flex-wrap:wrap"><div class="seg" id="tTurn" style="flex:1;margin:0"><button data-v="w">⚪ Ağ gedir</button><button data-v="b">⚫ Qara gedir</button></div></div>
+  <div class="row" style="margin-top:8px"><button class="mini-b grow" id="tClr">Boş lövhə</button><button class="mini-b grow" id="tStart">Başlanğıc</button><button class="mini-b grow" id="tFlip">⇅</button></div>
+  <label class="fl">FEN</label><input id="tFen" value="${esc(E.fen)}" style="font:13px ui-monospace,monospace">
+  ${E.k==='move'?`<label class="fl">Qəbul olunan gedişlər</label><div id="tOk">${E.ok.map((u,i)=>`<span class="tag">${u} <b data-ux="${i}">✕</b></span>`).join('')||'<span class="note">yoxdur</span>'}</div><button class="btn sec" id="tRecOk" style="min-height:42px;margin-top:6px">+ Düzgün gediş yaz</button>`:''}
+  ${E.k==='win'?`<label class="fl">Həll gedişi</label><div>${E.hint?`<span class="tag">${E.hint}</span>`:'<span class="note">yazılmayıb</span>'}</div><button class="btn sec" id="tRecH" style="min-height:42px;margin-top:6px">✎ Həll gedişini yaz</button>`:''}
+  ${E.k==='find'?`<p class="note">① alətini seç və xanalara ardıcıllıqla bas: ${E.seq.join(' → ')||'—'}</p>`:''}
+  ${E.k==='mark'?`<p class="note">✓ alətini seç və xanaları işarələ (${E.set.length})</p>`:''}
+  ${E.k==='stars'?`<p class="note">⭐ alətilə ulduz qoy. Ulduz yoxdursa, qara fiqurlar hədəf olur.</p>`:''}
+ </div>`:''}
+ ${theory?'':'<div class="acard" id="tVal"></div>'}
+ <div class="row"><button class="btn" id="tSave">💾 ${theory?'Lövhəni təsdiqlə':'Yadda saxla'}</button>${theory?'':'<button class="btn acc" id="tTry" style="flex:0 0 110px">▶ Sına</button>'}</div>
+ ${o.onDelete?'<button class="btn sec" id="tDel" style="margin-top:10px;color:var(--bad)">Sil</button>':''}`;
+ const dirty=()=>{v.dirty=true};
+ const reval=()=>{if(theory)return;const r=validate(E);$('tVal').innerHTML=r.e.length?r.e.map(x=>`<p class="err" style="margin:2px 0">✗ ${esc(x)}</p>`).join(''):`<p style="color:var(--good);font-weight:800;margin:0">${esc(r.info)}</p>`;return r};
+ const K=$('tK');if(K)K.onchange=()=>{E.k=K.value;v.rec=null;if(E.k==='stars'||E.k==='check2'||E.k==='safe'){const p=C.parse(E.fen);p.turn='w';E.fen=C.fen(p)}dirty();aRender()};
+ const Q=$('tQ');if(Q)Q.oninput=()=>{E.q=Q.value;dirty();reval()};
+ const N=$('tN');if(N)N.onclick=e=>{const b=e.target.closest('button');if(!b)return;E.n=+b.dataset.v;dirty();aRender()};
+ [['tMin','min'],['tMv','moves'],['tLim','limit']].forEach(([id,k])=>{const i=$(id);if(i)i.oninput=()=>{E[k]=+i.value||0;dirty();reval()}});
+ el.querySelectorAll('[data-o]').forEach(i=>i.oninput=()=>{E.opts[+i.dataset.o]=i.value;dirty();reval()});
+ el.querySelectorAll('[data-a]').forEach(i=>i.onchange=()=>{E.a=+i.dataset.a;dirty();reval()});
+ el.querySelectorAll('[data-ox]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ox;E.opts.splice(i,1);if(E.a>=E.opts.length)E.a=0;dirty();aRender()});
+ const AO=$('tAddO');if(AO)AO.onclick=()=>{E.opts.push('');dirty();aRender()};
+ const QB=$('tQb');if(QB)QB.onchange=()=>{E.qb=QB.checked;dirty();aRender()};
+ if(showBoard){const BB=Board($('tB'),{coords:true});BB.flip=!!v.flip;let p=C.parse(E.fen);
+  const paintB=()=>{BB.stars=new Set(E.stars.map(C.sqIdx));BB.marks=new Set((E.k==='mark'?E.set:E.k==='find'?E.seq:[]).map(C.sqIdx));BB.hl=new Set((E.hl||[]).map(C.sqIdx));BB.set(p,true);$('tFen').value=E.fen;
+   $('tTurn').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===p.turn))};
+  const commit=()=>{deriveCastle(p);p.ep=-1;E.fen=C.fen(p);dirty();paintB();reval()};
+  if(v.rec){BB.movable=s=>p.b[s]&&C.col(p.b[s])===p.turn;BB.getMoves=s=>C.moves(p).filter(m=>m.from===s);
+   BB.onMove=m=>{const u=C.uci(m);if(v.rec==='ok'){if(!E.ok.includes(u))E.ok.push(u)}else E.hint=u;v.rec=null;dirty();aRender()}}
+  else BB.onSquare=s=>{const t=v.tool,n=C.sqName(s);
+   if(t==='x'){p.b[s]='';E.stars=E.stars.filter(x=>x!==n)}
+   else if(t==='*'){p.b[s]='';E.stars=E.stars.includes(n)?E.stars.filter(x=>x!==n):E.stars.concat(n)}
+   else if(t==='#'){E.seq=E.seq.includes(n)?E.seq.filter(x=>x!==n):E.seq.concat(n)}
+   else if(t==='+'){E.set=E.set.includes(n)?E.set.filter(x=>x!==n):E.set.concat(n)}
+   else if(t==='h'){E.hl=E.hl.includes(n)?E.hl.filter(x=>x!==n):E.hl.concat(n)}
+   else{if(t.toLowerCase()==='p'&&(s<8||s>55)){toast('Piyada 1-ci və 8-ci cərgədə ola bilməz');return}
+    if(p.b[s]===t)p.b[s]='';else{if(t==='K'||t==='k'){const o=p.b.indexOf(t);if(o>=0)p.b[o]=''}p.b[s]=t;E.stars=E.stars.filter(x=>x!==n)}}
+   commit()};
+  BB.onPaint=s=>{if(['x','+','h'].includes(v.tool)||/^[KQRBNPkqrbnp]$/.test(v.tool)){const n=C.sqName(s);if(v.tool==='+'&&E.set.includes(n))return;if(v.tool==='h'&&E.hl.includes(n))return;if(v.tool!=='x'&&v.tool!=='+'&&v.tool!=='h'&&p.b[s]===v.tool)return;BB.onSquare(s)}};
+  paintB();
+  $('tPal').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;v.tool=b.dataset.t;$('tPal').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+  $('tTurn').onclick=e=>{const b=e.target.closest('button');if(!b)return;p.turn=b.dataset.v;commit()};
+  $('tClr').onclick=()=>{p=C.parse('8/8/8/8/8/8/8/8 w - - 0 1');E.stars=[];E.seq=[];E.set=[];E.hl=[];E.ok=[];E.hint='';commit()};
+  $('tStart').onclick=()=>{p=C.parse('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');E.ok=[];E.hint='';commit()};
+  $('tFlip').onclick=()=>{v.flip=!v.flip;BB.flip=v.flip;BB.render()};
+  $('tFen').onchange=()=>{try{p=C.parse($('tFen').value);E.ok=[];E.hint='';commit()}catch(er){toast('FEN düzgün deyil')}};
+  const RO=$('tRecOk');if(RO)RO.onclick=()=>{v.rec='ok';aRender()};const RH=$('tRecH');if(RH)RH.onclick=()=>{v.rec='hint';aRender()};const RX=$('tRecX');if(RX)RX.onclick=()=>{v.rec=null;aRender()};
+  const OK=$('tOk');if(OK)OK.onclick=e=>{const b=e.target.closest('[data-ux]');if(!b)return;E.ok.splice(+b.dataset.ux,1);dirty();aRender()}}
+ reval();
+ $('tSave').onclick=async()=>{if(theory){o.onSave({fen:E.fen,hl:E.hl});return}const r=reval();if(r.e.length){toast('Əvvəlcə xətaları düzəlt');return}
+  try{$('tSave').disabled=true;await o.onSave(r.task)}catch(er){toast(er.message==='Failed to fetch'?NETERR:er.message);$('tSave').disabled=false}};
+ const TR=$('tTry');if(TR)TR.onclick=()=>{const r=reval();if(r.e.length){toast('Əvvəlcə xətaları düzəlt');return}startSession({kind:'preview',lesson:{id:'preview',n:'Sınaq'},theory:[],tasks:[{t:r.task,l:{id:'preview'}}]})};
+ const D=$('tDel');if(D)D.onclick=async()=>{if(!confirm('Silinsin?'))return;try{await o.onDelete()}catch(er){toast(er.message)}}}
+
+function finishFree(s){show('result');$('rBody').innerHTML=`<div style="font-size:72px">👁</div><h1>Önizləmə bitdi</h1><p style="color:var(--mute);font-weight:700">Səhvlər: ${s.mist}</p><button class="btn" id="rAdm">Admin panelə qayıt</button>`;sfx('good');$('rAdm').onclick=adminBack}
+
+loadRemote();
+home();
+
+}
+</script>
+</body>
+</html>
