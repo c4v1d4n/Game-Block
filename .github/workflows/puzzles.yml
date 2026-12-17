@@ -1,0 +1,21 @@
+name: Tapmaca bazasi (Lichess CC0)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/puzzles.py', '.github/workflows/puzzles.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install zstandard
+      - run: curl -sSL -o puzzles.csv.zst https://database.lichess.org/lichess_db_puzzle.csv.zst && ls -la puzzles.csv.zst
+      - run: mkdir -p docs/puzzles && python tools/puzzles.py puzzles.csv.zst docs/puzzles/lichess.json && ls -la docs/puzzles
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add docs/puzzles/lichess.json
+          git commit -m "Lichess tapmacalari yenilendi" || echo "deyisiklik yoxdur"
+          git push
