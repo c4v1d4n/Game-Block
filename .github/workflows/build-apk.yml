@@ -7,6 +7,8 @@ on:
       - '.github/workflows/puzzles.yml'
       - '.github/workflows/sounds.yml'
       - 'sahmat/src/main/assets/sounds/**'
+      - 'cartoon/**'
+      - '.github/workflows/cartoon-sfx.yml'
   workflow_dispatch:
 jobs:
   build:

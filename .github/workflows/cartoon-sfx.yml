@@ -1,0 +1,26 @@
+name: Cizgi film səsləri (ElevenLabs)
+on:
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: 'Yenidən yaradılacaq açarlar, vergüllə (boş = yalnız olmayanlar)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          REDO: ${{ github.event.inputs.redo }}
+        run: python tools/cartoon_sfx.py "$REDO"
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A cartoon/sfx
+          git commit -m "Cizgi film səsləri yeniləndi" || echo "dəyişiklik yoxdur"
+          git push
