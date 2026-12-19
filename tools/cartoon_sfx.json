@@ -1,19 +1,82 @@
 {
- "01_harp":      {"text": "Magical rising harp glissando, sparkly, cartoon love at first sight", "dur": 2.0},
- "02_heartbeat": {"text": "Cartoon heartbeat, bouncy double thumps, playful", "dur": 2.5},
- "03_screech":   {"text": "Short shrill violin screech sting, comedic horror", "dur": 1.0},
- "04_angel":     {"text": "Angelic choir aah with a tiny bell ding, cartoon innocence", "dur": 2.0},
- "05_stretch":   {"text": "Rubber band stretching with a wobbly boing, cartoon", "dur": 1.0},
- "06_crunch":    {"text": "Horse loudly crunching and chewing a rose, crispy munching", "dur": 2.0},
- "07_spit":      {"text": "Cartoon spit ptooey with a small pop", "dur": 0.8},
- "08_ouch":      {"text": "Cartoon finger inflating like a balloon, squeaky stretch then soft pop", "dur": 2.0},
- "09_giggle":    {"text": "Young woman giggling softly behind her hand, cute", "dur": 2.0},
- "10_kick":      {"text": "Big cartoon spring boing kick, then a descending whistle flying away", "dur": 2.0},
- "11_slap":      {"text": "Body slapping onto a tree branch, leaves rustling, cartoon thwack", "dur": 1.0},
- "12_kettle":    {"text": "Kettle whistle steam blast, rising pitch, angry cartoon", "dur": 2.0},
- "13_spin":      {"text": "Fast cartoon whoosh spin with a rope swishing around", "dur": 2.0},
- "14_hay":       {"text": "Body crashing into a haystack, big straw poof and rustle", "dur": 1.5},
- "15_kiss_melt": {"text": "Cute cheek kiss mwah, then bubbly melting gloop", "dur": 3.0},
- "16_trombone":  {"text": "Sad trombone wah wah wah waaah, cartoon fail", "dur": 3.0},
- "17_armor":     {"text": "Chainmail armor jingle as a knight lands on grass", "dur": 1.0}
+ "01_harp": {
+  "text": "Magical rising harp glissando, sparkly, cartoon love at first sight",
+  "dur": 2.0
+ },
+ "02_heartbeat": {
+  "text": "Cartoon heartbeat, bouncy double thumps, playful",
+  "dur": 2.5
+ },
+ "03_screech": {
+  "text": "Short shrill violin screech sting, comedic horror",
+  "dur": 1.0
+ },
+ "04_angel": {
+  "text": "Angelic choir aah with a tiny bell ding, cartoon innocence",
+  "dur": 2.0
+ },
+ "05_stretch": {
+  "text": "Rubber band stretching with a wobbly boing, cartoon",
+  "dur": 1.0
+ },
+ "06_crunch": {
+  "text": "Horse loudly crunching and chewing a rose, crispy munching",
+  "dur": 2.0
+ },
+ "07_spit": {
+  "text": "Cartoon spit ptooey with a small pop",
+  "dur": 0.8
+ },
+ "08_ouch": {
+  "text": "Cartoon finger inflating like a balloon, squeaky stretch then soft pop",
+  "dur": 2.0
+ },
+ "09_giggle": {
+  "text": "Young woman giggling softly behind her hand, cute",
+  "dur": 2.0
+ },
+ "10_kick": {
+  "text": "Big cartoon spring boing kick, then a descending whistle flying away",
+  "dur": 2.0
+ },
+ "11_slap": {
+  "text": "Body slapping onto a tree branch, leaves rustling, cartoon thwack",
+  "dur": 1.0
+ },
+ "12_kettle": {
+  "text": "Kettle whistle steam blast, rising pitch, angry cartoon",
+  "dur": 2.0
+ },
+ "13_spin": {
+  "text": "Fast cartoon whoosh spin with a rope swishing around",
+  "dur": 2.0
+ },
+ "14_hay": {
+  "text": "Body crashing into a haystack, big straw poof and rustle",
+  "dur": 1.5
+ },
+ "15_kiss_melt": {
+  "text": "Cute cheek kiss mwah, then bubbly melting gloop",
+  "dur": 3.0
+ },
+ "16_trombone": {
+  "text": "Sad trombone wah wah wah waaah, cartoon fail",
+  "dur": 3.0
+ },
+ "17_armor": {
+  "text": "Chainmail armor jingle as a knight lands on grass",
+  "dur": 1.0
+ },
+ "18_music_loop": {
+  "text": "Cheerful medieval lute and flute folk loop, playful comedic cartoon, light tambourine, no vocals",
+  "dur": 20.0
+ },
+ "19_fanfare": {
+  "text": "Short royal trumpet fanfare, medieval, comedic, two bars",
+  "dur": 3.0
+ },
+ "20_gulp": {
+  "text": "Nervous cartoon gulp swallow",
+  "dur": 1.0
+ }
 }
